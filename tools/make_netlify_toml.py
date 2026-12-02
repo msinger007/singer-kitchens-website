@@ -35,6 +35,9 @@ for frm, to in [('/locations/', '/showrooms/'), ('/kitchen-remodeling/', '/remod
     add(frm, to); add(frm.rstrip('/'), to)
 # Blog pagination: Kitchen Stories pages keep /blog/2/ etc.; WordPress-style /blog/page/2/ also works
 add('/blog/page/:n', '/blog/:n/'); add('/blog/page/:n/', '/blog/:n/')
+# Blog went from 9 to 12 posts per page (fewer pages); old page numbers fall back to /blog/ (Netlify skips these while the page exists)
+for n in (8, 9):
+    add('/blog/%d/' % n, '/blog/'); add('/blog/%d' % n, '/blog/')
 # WordPress-only paths
 for p in ('category', 'tag', 'author'):
     add('/%s/*' % p, '/blog/')
