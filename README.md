@@ -122,3 +122,29 @@ files into CR+LF (about 2,600 images would not open). Re-running `convert_wp.py`
    check GTM, GA4 and the Meta Pixel in real time; spot-check old URLs redirect.
 6. Keep the WordPress site and a full backup for about two weeks while watching Search Console
    (Pages → Not found), then retire SiteGround.
+
+## Moving the site to SiteGround (checklist)
+
+Not started yet. When the move begins, do these first. They protect search rankings.
+
+1. **Redirects → `.htaccess`.** SiteGround runs Apache, which ignores `netlify.toml`. Convert all of
+   its redirects (about 3,500, including `/blog/8/` and `/blog/9/` and about 1,000 old
+   `/wp-content/uploads/...` image URLs) into a `.htaccess` file that the build copies into `_site`.
+   Make the blog-page fallbacks apply only when no page exists (`RewriteCond %{REQUEST_FILENAME} !-f`
+   and `!-d`), matching Netlify. Extend `tools/make_netlify_toml.py` to write it, or convert
+   `netlify.toml` directly (the WordPress export it reads is not in the repo).
+2. **Clear out WordPress first.** Back up the whole SiteGround site folder, then remove WordPress and its
+   `.htaccess` (it sends every request to `index.php`) before uploading `_site`.
+3. **One address per page.** Force HTTPS (Site Tools) and redirect `singerkitchens.com` to
+   `https://www.singerkitchens.com/` with a single 301. Canonical tags and the sitemap already use www.
+4. **Real 404s.** Add `ErrorDocument 404 /404.html` so missing pages return a 404 status with the site's page.
+5. **Headers.** Copy the `[[headers]]` from `netlify.toml` into `.htaccess`: long caching on `/images/`
+   and `/assets/`, plus `X-Content-Type-Options`, `Referrer-Policy` and `X-Frame-Options`.
+6. **Indexing.** The `noindex` switch in `src/_data/build.js` only turns on for Netlify preview builds, so a
+   SiteGround build is indexable. After launch, check a page's source shows
+   `<meta name="robots" content="index, …">` and that `/robots.txt` and `/sitemap.xml` load.
+7. **Publishing.** Merging a pull request no longer publishes automatically. Run `npm run build` and upload
+   `_site` (SFTP or SiteGround's Git tool), or set up a repeatable deploy script.
+8. **After launch.** Resubmit the sitemap in Google Search Console and spot-check old URLs (a blog post,
+   a `/category/...` URL, `/blog/page/2/`, an old `/wp-content/uploads/...` image) for a single 301 hop. Watch
+   Search Console → Pages → Not found for about two weeks, and keep the WordPress backup until it is clean.

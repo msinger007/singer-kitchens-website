@@ -165,6 +165,26 @@
   status = 301
 
 [[redirects]]
+  from = "/blog/8/"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/8"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/9/"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/9"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
   from = "/category/*"
   to = "/blog/"
   status = 301
