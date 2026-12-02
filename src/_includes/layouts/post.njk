@@ -10,7 +10,7 @@ layout: layouts/base.njk
     </div>
   </header>
   {%- if image %}
-  <figure class="post-hero wrap"><img src="{{ image.src }}" alt="{{ image.alt }}" width="{{ image.w }}" height="{{ image.h }}" fetchpriority="high"></figure>
+  <figure class="post-hero wrap{% if image.fit == 'contain' %} post-hero-contain{% endif %}"><img src="{{ image.src }}" alt="{{ image.alt }}" width="{{ image.w }}" height="{{ image.h }}" fetchpriority="high"></figure>
   {%- endif %}
   <div class="wrap narrow prose post-content">
 {{ content | safe }}
