@@ -123,28 +123,55 @@ files into CR+LF (about 2,600 images would not open). Re-running `convert_wp.py`
 6. Keep the WordPress site and a full backup for about two weeks while watching Search Console
    (Pages → Not found), then retire SiteGround.
 
-## Moving the site to SiteGround (checklist)
+## Moving the site to SiteGround (plan, not started)
 
-Not started yet. When the move begins, do these first. They protect search rankings.
+Decision (Dec 2026): the new site will be hosted on SiteGround, which already hosts the WordPress site,
+the singerkitchens.com domain, DNS and email. The WordPress site's files are replaced by the new site;
+**DNS and email records do not change.** Nothing below touches the live WordPress site or email until step 5.
+The Netlify site (`singer-kitchens-website1.netlify.app`, noindex) stays as a preview until the move is settled.
+This replaces the Netlify DNS steps in "Launch steps" above.
 
-1. **Redirects → `.htaccess`.** SiteGround runs Apache, which ignores `netlify.toml`. Convert all of
-   its redirects (about 3,500, including `/blog/8/` and `/blog/9/` and about 1,000 old
-   `/wp-content/uploads/...` image URLs) into a `.htaccess` file that the build copies into `_site`.
-   Make the blog-page fallbacks apply only when no page exists (`RewriteCond %{REQUEST_FILENAME} !-f`
-   and `!-d`), matching Netlify. Extend `tools/make_netlify_toml.py` to write it, or convert
-   `netlify.toml` directly (the WordPress export it reads is not in the repo).
-2. **Clear out WordPress first.** Back up the whole SiteGround site folder, then remove WordPress and its
-   `.htaccess` (it sends every request to `index.php`) before uploading `_site`.
-3. **One address per page.** Force HTTPS (Site Tools) and redirect `singerkitchens.com` to
-   `https://www.singerkitchens.com/` with a single 301. Canonical tags and the sitemap already use www.
-4. **Real 404s.** Add `ErrorDocument 404 /404.html` so missing pages return a 404 status with the site's page.
-5. **Headers.** Copy the `[[headers]]` from `netlify.toml` into `.htaccess`: long caching on `/images/`
-   and `/assets/`, plus `X-Content-Type-Options`, `Referrer-Policy` and `X-Frame-Options`.
-6. **Indexing.** The `noindex` switch in `src/_data/build.js` only turns on for Netlify preview builds, so a
-   SiteGround build is indexable. After launch, check a page's source shows
-   `<meta name="robots" content="index, …">` and that `/robots.txt` and `/sitemap.xml` load.
-7. **Publishing.** Merging a pull request no longer publishes automatically. Run `npm run build` and upload
-   `_site` (SFTP or SiteGround's Git tool), or set up a repeatable deploy script.
-8. **After launch.** Resubmit the sitemap in Google Search Console and spot-check old URLs (a blog post,
-   a `/category/...` URL, `/blog/page/2/`, an old `/wp-content/uploads/...` image) for a single 301 hop. Watch
-   Search Console → Pages → Not found for about two weeks, and keep the WordPress backup until it is clean.
+The goal is to keep search rankings: every current page keeps its URL, and every old WordPress-only
+URL (about 3,550: `?p=` and `?attachment_id=` short links, image attachment pages, `/wp-content/uploads/`
+image files, feeds, category/tag/date archives, renamed and retired pages) keeps redirecting with a 301.
+
+### What the owner provides when the move starts
+
+- **SSH access:** Site Tools → Devs → SSH Keys Manager. Add the public key generated for the GitHub
+  workflow; note the SSH host, port and username shown there.
+- **GitHub secret:** paste the private key into GitHub (repo → Settings → Secrets and variables → Actions).
+  Never paste it into a chat.
+- **A test subdomain** (for example `new.singerkitchens.com`) created in Site Tools → Domain → Subdomains.
+
+### Steps
+
+1. **`.htaccess` (Apache ignores `netlify.toml`).** Generate a `.htaccess` that the build copies into `_site`, with:
+   - every redirect in `netlify.toml` as a 301, including query-string rules (`?p=`, `?attachment_id=`);
+     extend `tools/make_netlify_toml.py` to write it, or convert `netlify.toml` directly (the WordPress
+     export that script reads is not in the repo). The `/blog/8/`, `/blog/9/` fallbacks apply only when
+     no page exists (`RewriteCond %{REQUEST_FILENAME} !-f` and `!-d`), as on Netlify;
+   - HTTPS and `singerkitchens.com` → `https://www.singerkitchens.com/` in a single 301 hop
+     (canonical tags and the sitemap already use www);
+   - `ErrorDocument 404 /404.html`;
+   - the `[[headers]]` from `netlify.toml`: long caching on `/images/` and `/assets/`, plus
+     `X-Content-Type-Options`, `Referrer-Policy` and `X-Frame-Options`.
+2. **Publishing from GitHub.** A GitHub Actions workflow runs `npm run build` and uploads `_site` to
+   SiteGround over SSH (rsync) when a pull request merges, so "merge = publish" keeps working.
+   SiteGround's own Git tool does not build the site, so it is not used.
+3. **Test copy on the subdomain.** Deploy to the test subdomain with noindex on (today the noindex switch in
+   `src/_data/build.js` only runs on Netlify; add a setting the workflow can turn on for the test copy).
+   Then check, by script:
+   - every old URL in `netlify.toml` returns one 301 to the right page;
+   - every page in the sitemap returns 200;
+   - a missing URL returns a real 404 with the site's 404 page;
+   - `/robots.txt` and `/sitemap.xml` load; http and non-www redirect correctly.
+4. **Back up WordPress.** Full backup of the site files and database (Site Tools → Security → Backups,
+   plus a downloaded copy).
+5. **Switch.** Replace the WordPress files and its `.htaccess` in the main site's `public_html` with the new site
+   (point the workflow at it), purge SiteGround's cache (Speed → Caching), and re-run the step 3 checks on
+   www.singerkitchens.com. Confirm a page's source shows `<meta name="robots" content="index, …">`.
+   Then send a test from /request-consultation/ and /pro-partners/ (Nancy's SMS) and check GTM, GA4 and
+   the Meta Pixel in real time. Send and receive a test email to confirm email is unaffected.
+6. **After launch.** Resubmit the sitemap in Google Search Console. Watch Search Console → Pages → Not found
+   for about two weeks and fix anything that shows up. Keep the WordPress backup until that report is clean,
+   then turn off the Netlify site.
