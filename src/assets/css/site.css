@@ -124,6 +124,7 @@ iframe { max-width: 100%; border: 0; }
 .band-card > :last-child { margin-bottom: 0; }
 .prose { font-size: 18px; }
 .prose img { border-radius: var(--radius); margin: 1em 0; }
+.prose img.aligncenter { margin-left: auto; margin-right: auto; }
 .prose figure { margin: 1.2em 0; }
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 0 0 24px; }
 .gallery figure { margin: 0; }
