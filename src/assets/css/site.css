@@ -669,6 +669,8 @@ video { max-width: 100%; height: auto; }
 
 /* About page: video sized like the live site (about 650px wide, centred) */
 .video-about, .video-compact { max-width: 652px; margin-left: auto; margin-right: auto; }
+/* Images capped at the live site's medium_large size (768px), centred */
+.el-img-768 { max-width: 768px; margin-left: auto; margin-right: auto; }
 
 /* Pro Partners page: centred hero over the video, icon benefit cards, badge strip, form in a card (live layout) */
 .pp-hero { text-align: center; }
