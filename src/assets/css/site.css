@@ -786,28 +786,28 @@ a.qr-card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
   .rm-showrooms { gap: 24px; padding-bottom: 24px; }
 }
 
-/* Videos page: matches the live /videos/ grid. Every tile is the same size (portrait 9:16, the full column width),
-   showing the cover image from the live site; a white ring play button; centred titles; thin dividers between rows. */
-.video-grid { gap: 20px; }
+/* Videos page: built to match the live /videos/ page.
+   - Content 1120px wide; three equal columns with a 20px gap, down to 768px wide, then one column (as live).
+   - The grid is laid out row by row, so every tile is exactly the same size (9:16) and the rows always line up.
+   - Titles stay on one line: the font shrinks with the tile (20px at full size), with "…" as a last resort. */
+.videos-wrap { max-width: calc(1120px + 2 * var(--gutter)); }
+.page > .band.band-videos { background: var(--white) !important; padding: 0 0 80px; }
+.page > .band.band-videos-intro { padding: 72px 0 36px; }
+.band-videos h1 { font-size: 38px; font-weight: 600; margin: 0 0 16px; }
+.band-videos .videos-group { font-size: 34px; font-weight: 600; margin: 0 0 32px; }
+.video-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; row-gap: 0; }
+.video-item { min-width: 0; container-type: inline-size; }
 .video-grid .video-tile { aspect-ratio: 9 / 16; width: 100%; max-width: none; margin: 0; border-radius: 0; }
 .video-tile .yt img { opacity: 1; object-fit: cover; object-position: center; }
 .video-tile .yt-play { width: 90px; height: 90px; margin: -45px 0 0 -45px; background: rgba(0,0,0,.08); border: 3px solid rgba(255,255,255,.85); border-radius: 50%; box-shadow: 0 0 6px rgba(0,0,0,.25); }
 .video-tile .yt-play::after { left: 35px; top: 26px; border-width: 16px 0 16px 24px; border-color: transparent transparent transparent rgba(255,255,255,.9); }
 .video-tile .yt:hover .yt-play, .video-tile .yt:focus-visible .yt-play { background: rgba(0,0,0,.25); border-color: #fff; }
-.video-grid h2, .video-grid h3 { font-size: 20px; line-height: 1.4; text-align: center; margin: 20px 0 0; }
-.video-grid .el-divider { border: 0; border-top: 1px solid var(--ink); margin: 30px 0 32px; }
-@media (max-width: 900px) {
-  .video-grid .video-tile { max-width: 360px; margin: 0 auto; }
-}
-/* Videos page sections: all white, headings sitting just above their grids (as on the live page) */
-.page > .band.band-videos { background: var(--white) !important; padding: 32px 0 0; }
-.page > .band.band-videos-intro { padding-top: 72px; }
-.page > .band.band-videos-head { padding-top: 80px; }
-.page > .band.band-videos:last-child { padding-bottom: 80px; }
-.band-videos-intro h2 { margin-top: 48px; margin-bottom: 0; }
-.band-videos-head h2 { margin-bottom: 0; }
-.video-grid { margin-bottom: 0; }
-.video-grid .el-col:not(:last-child) .el-divider { margin-right: -20px; }
-@media (max-width: 900px) {
-  .video-grid .el-col:not(:last-child) .el-divider { margin-right: 0; }
+.video-grid .video-title { font-size: min(20px, 5.6cqi); font-weight: 600; line-height: 1.4; letter-spacing: 0; text-align: center; margin: 20px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.video-rule { grid-column: 1 / -1; width: 100%; border: 0; border-top: 1px solid #000; margin: 30px 0 32px; }
+@media (max-width: 767px) {
+  .video-grid { grid-template-columns: 1fr; }
+  .video-rule { display: none; }
+  .video-item + .video-item, .video-rule + .video-item { margin-top: 40px; }
+  .band-videos h1 { font-size: 30px; }
+  .band-videos .videos-group { font-size: 28px; }
 }
