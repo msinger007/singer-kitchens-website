@@ -671,6 +671,14 @@ video { max-width: 100%; height: auto; }
 .video-about, .video-compact { max-width: 652px; margin-left: auto; margin-right: auto; }
 /* Image pair kept to the same width as a compact video (Our Process page) */
 .el-row-compact { max-width: 652px; margin-left: auto; margin-right: auto; gap: 20px; }
+/* Our Process: grid of project thumbnails, each linking to its portfolio gallery */
+.project-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 20px; }
+.project-thumbs a { display: block; border-radius: var(--radius); overflow: hidden; }
+.project-thumbs img { width: 100%; aspect-ratio: 7 / 4; object-fit: cover; transition: transform .3s ease, opacity .3s ease; }
+.project-thumbs a:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+@media (hover: hover) { .project-thumbs a:hover img { transform: scale(1.04); opacity: .92; } }
+@media (prefers-reduced-motion: reduce) { .project-thumbs img { transition: none; } }
+@media (max-width: 600px) { .project-thumbs { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
 /* Images capped at the widths the live site shows them at, centred */
 .el-img-599, .el-img-768, .el-img-800 { margin-left: auto; margin-right: auto; }
 .el-img-599 { max-width: 599px; }
