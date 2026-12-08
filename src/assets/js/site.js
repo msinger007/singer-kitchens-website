@@ -122,6 +122,28 @@
     restart();
   });
 
+  // Before / after slider: an invisible range input covers the photos, so dragging, tapping and the
+  // arrow keys all move the divider; --pos is the share of the before photo shown from the left.
+  document.querySelectorAll('.ba-slider').forEach(function (s) {
+    var r = s.querySelector('.ba-range');
+    if (!r) return;
+    function set() { s.style.setProperty('--pos', r.value + '%'); }
+    function at(e) {
+      var b = s.getBoundingClientRect();
+      r.value = Math.max(0, Math.min(100, (e.clientX - b.left) / b.width * 100));
+      set();
+    }
+    r.step = 'any';
+    r.addEventListener('input', set);
+    s.addEventListener('pointerdown', function (e) {
+      if (e.button > 0) return;
+      e.preventDefault();
+      s.setPointerCapture(e.pointerId); at(e);
+    });
+    s.addEventListener('pointermove', function (e) { if (s.hasPointerCapture(e.pointerId)) at(e); });
+    set();
+  });
+
   // Photo galleries (portfolio projects, blog posts): a thumbnail opens the full photo in a lightbox with
   // previous / next, a counter, arrow keys, swipe, and Esc or a click outside the photo to close.
   // Each thumbnail is a plain link to the photo, so it still works if this script does not run.
