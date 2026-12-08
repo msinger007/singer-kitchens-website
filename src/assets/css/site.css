@@ -785,3 +785,17 @@ a.qr-card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
   .rm-ready, .rm-showrooms { grid-template-columns: 1fr; }
   .rm-showrooms { gap: 24px; padding-bottom: 24px; }
 }
+
+/* Kitchen cabinets: brand table (logo cell + description cell, thin black borders, as on the live page) */
+.brand-table { margin-top: 28px; border-top: 1px solid #000; }
+.brand-row { display: grid; grid-template-columns: 1fr 2fr; border: 1px solid #000; border-top: 0; }
+.brand-logo { display: flex; align-items: center; justify-content: center; padding: 30px 20px; border-right: 1px solid #000; }
+.brand-logo img { width: 49%; max-width: 240px; max-height: 90px; object-fit: contain; border-radius: 0; transition: transform .3s; }
+.brand-logo img:hover { transform: scale(1.1); }
+.brand-desc { display: flex; align-items: center; padding: 14px 18px; font-size: 15px; line-height: 2; }
+.brand-desc p { margin: 0; }
+@media (max-width: 767px) {
+  .brand-row { grid-template-columns: 1fr; }
+  .brand-logo { border-right: 0; border-bottom: 1px solid #000; }
+  .brand-logo img { width: 60%; }
+}
