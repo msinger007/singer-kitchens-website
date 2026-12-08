@@ -670,8 +670,8 @@ video { max-width: 100%; height: auto; }
 /* About page: video sized like the live site (about 650px wide, centred) */
 .video-about, .video-compact { max-width: 652px; margin-left: auto; margin-right: auto; }
 /* Images capped at the widths the live site shows them at, centred */
-.el-img-599, .el-img-768, .el-img-800 { margin-left: auto; margin-right: auto; }
-.el-img-599 { max-width: 599px; }
+.el-img-400, .el-img-768, .el-img-800 { margin-left: auto; margin-right: auto; }
+.el-img-400 { max-width: 400px; }
 .el-img-768 { max-width: 768px; }
 .el-img-800 { max-width: 800px; }
 /* Showroom maps 300px tall, as on the live site */
