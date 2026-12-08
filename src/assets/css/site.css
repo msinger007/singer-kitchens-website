@@ -785,3 +785,21 @@ a.qr-card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
   .rm-ready, .rm-showrooms { grid-template-columns: 1fr; }
   .rm-showrooms { gap: 24px; padding-bottom: 24px; }
 }
+
+/* /kitchen-design-secrets/: lead-magnet page, laid out as on the live site (red title, copy + book left, grey form card right) */
+.kds { padding-top: 32px; }
+.kds-head { text-align: center; margin: 0 0 48px; }
+.kds-head h1 { color: var(--red); font-size: clamp(30px, 3.2vw, 40px); margin-bottom: .45em; }
+.kds-head h2 { font-size: clamp(22px, 2.2vw, 28px); margin: 0; }
+.kds-row { max-width: 1100px; margin: 0 auto; gap: 48px; }
+.kds-copy { font-size: 16px; }
+.kds-book { width: 100%; max-width: 300px; margin: 32px auto 0; }
+.kds-card { background: #F2F2F2; border-radius: var(--radius); padding: 36px 40px 24px; }
+.kds-card h2 { text-align: center; font-size: clamp(20px, 1.8vw, 24px); margin-bottom: 16px; }
+.kds-card .ghl-form { min-height: 320px; margin: 0; }
+.kds-card .ghl-form iframe { min-height: 320px; }
+.kds-vision { text-align: center; font-size: clamp(22px, 2vw, 26px); margin: 32px 0 20px; }
+@media (max-width: 900px) {
+  .kds-head { margin-bottom: 28px; }
+  .kds-card { padding: 28px 16px 12px; }
+}
