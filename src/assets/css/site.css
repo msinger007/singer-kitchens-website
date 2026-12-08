@@ -785,3 +785,29 @@ a.qr-card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
   .rm-ready, .rm-showrooms { grid-template-columns: 1fr; }
   .rm-showrooms { gap: 24px; padding-bottom: 24px; }
 }
+
+/* Videos page: matches the live /videos/ grid. Every tile is the same size (portrait 9:16, the full column width),
+   showing the cover image from the live site; a white ring play button; centred titles; thin dividers between rows. */
+.video-grid { gap: 20px; }
+.video-grid .video-tile { aspect-ratio: 9 / 16; width: 100%; max-width: none; margin: 0; border-radius: 0; }
+.video-tile .yt img { opacity: 1; object-fit: cover; object-position: center; }
+.video-tile .yt-play { width: 90px; height: 90px; margin: -45px 0 0 -45px; background: rgba(0,0,0,.08); border: 3px solid rgba(255,255,255,.85); border-radius: 50%; box-shadow: 0 0 6px rgba(0,0,0,.25); }
+.video-tile .yt-play::after { left: 35px; top: 26px; border-width: 16px 0 16px 24px; border-color: transparent transparent transparent rgba(255,255,255,.9); }
+.video-tile .yt:hover .yt-play, .video-tile .yt:focus-visible .yt-play { background: rgba(0,0,0,.25); border-color: #fff; }
+.video-grid h2, .video-grid h3 { font-size: 20px; line-height: 1.4; text-align: center; margin: 20px 0 0; }
+.video-grid .el-divider { border: 0; border-top: 1px solid var(--ink); margin: 30px 0 32px; }
+@media (max-width: 900px) {
+  .video-grid .video-tile { max-width: 360px; margin: 0 auto; }
+}
+/* Videos page sections: all white, headings sitting just above their grids (as on the live page) */
+.page > .band.band-videos { background: var(--white) !important; padding: 32px 0 0; }
+.page > .band.band-videos-intro { padding-top: 72px; }
+.page > .band.band-videos-head { padding-top: 80px; }
+.page > .band.band-videos:last-child { padding-bottom: 80px; }
+.band-videos-intro h2 { margin-top: 48px; margin-bottom: 0; }
+.band-videos-head h2 { margin-bottom: 0; }
+.video-grid { margin-bottom: 0; }
+.video-grid .el-col:not(:last-child) .el-divider { margin-right: -20px; }
+@media (max-width: 900px) {
+  .video-grid .el-col:not(:last-child) .el-divider { margin-right: 0; }
+}
