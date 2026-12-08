@@ -203,7 +203,8 @@ iframe { max-width: 100%; border: 0; }
 .before-after figure { margin: 0; }
 .before-after figcaption { font-weight: 700; margin-top: 6px; }
 /* Before / after slider (site.js): the after photo underneath, the before photo on top clipped at --pos.
-   Dragging the handle left reveals more of the after photo, right reveals more of the before photo. */
+   Dragging the handle left reveals more of the after photo, right reveals more of the before photo.
+   Each label sits in its own photo's layer, so it is covered or cut off along with that photo. */
 .ba-slider { --pos: 50%; position: relative; max-width: 440px; margin-left: auto; margin-right: auto; cursor: ew-resize; overflow: hidden; border-radius: var(--radius); margin-bottom: 24px; user-select: none; touch-action: pan-y; }
 .ba-slider img { display: block; width: 100%; height: auto; margin: 0; pointer-events: none; }
 .ba-before { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }

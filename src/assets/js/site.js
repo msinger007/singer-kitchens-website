@@ -137,7 +137,7 @@
     r.addEventListener('input', set);
     s.addEventListener('pointerdown', function (e) {
       if (e.button > 0) return;
-      e.preventDefault(); r.focus({ preventScroll: true });
+      e.preventDefault();
       s.setPointerCapture(e.pointerId); at(e);
     });
     s.addEventListener('pointermove', function (e) { if (s.hasPointerCapture(e.pointerId)) at(e); });
