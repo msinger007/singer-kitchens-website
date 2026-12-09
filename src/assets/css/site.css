@@ -289,7 +289,6 @@ iframe { max-width: 100%; border: 0; }
 .step .btn { margin-top: 20px; }
 .step .call { display: block; font-weight: 700; font-size: 18px; margin-top: 12px; text-decoration: none; }
 .step-link { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 16px; }
-.quick { margin: 44px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 20px; font-weight: 700; }
 /* Home page "Let's Talk Kitchens": heading, centered YouTube Short, heading, then text beside a photo (as on the live site) */
 .talk-title { font-size: clamp(28px, 3vw, 40px); text-align: center; margin: 0 auto 28px; max-width: 900px; }
 .talk-sec .video-short { max-width: 315px; margin: 0 auto 56px; }
