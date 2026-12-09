@@ -290,11 +290,12 @@ iframe { max-width: 100%; border: 0; }
 .step .call { display: block; font-weight: 700; font-size: 18px; margin-top: 12px; text-decoration: none; }
 .step-link { display: inline-block; margin-top: 12px; font-weight: 700; font-size: 16px; }
 .quick { margin: 44px 0 0; padding-top: 24px; border-top: 1px solid var(--line); font-size: 20px; font-weight: 700; }
-.talk { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
-.talk .lede { font-size: 23px; font-weight: 700; }
-.talk-media { display: grid; grid-template-columns: 1fr 200px; gap: 16px; align-items: start; }
-.talk-media img { border-radius: var(--radius); width: 100%; height: 100%; object-fit: cover; max-height: 560px; }
-.talk-media .video-short { max-width: none; margin: 0; }
+/* Home page "Let's Talk Kitchens": heading, centered YouTube Short, heading, then text beside a photo (as on the live site) */
+.talk-title { font-size: clamp(28px, 3vw, 40px); text-align: center; margin: 0 auto 28px; max-width: 900px; }
+.talk-sec .video-short { max-width: 315px; margin: 0 auto 56px; }
+.talk { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-top: 12px; }
+.talk p { font-size: 19px; }
+.talk img { border-radius: var(--radius); width: 100%; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
 .panel > a img { width: 100%; height: 280px; object-fit: cover; }
@@ -545,8 +546,7 @@ h2.big { font-size: clamp(32px, 3.6vw, 46px); }
   .band-card { padding: 24px; }
   .badges { grid-template-columns: repeat(3, 1fr); }
   .badges img { height: 80px; }
-  .talk-media { grid-template-columns: 1fr; }
-  .talk-media .video-short { max-width: 320px; margin: 0 auto; }
+  .talk-sec .video-short { margin-bottom: 40px; }
   .areas ul { columns: 2; }
   .final-cta h2 { font-size: 30px; }
   .shop > a img, .chooser img { height: 240px; }
