@@ -1,3 +1,17 @@
 <section class="reviews-block" aria-label="Google reviews">
-  <div id="featurable-63c60332-0bae-4577-84ba-9ac67b6fe222" data-featurable-async ></div><script src="https://cdn.featurable.com/widget/v2/embed.js" defer charset="UTF-8"></script>
+  <div id="featurable-63c60332-0bae-4577-84ba-9ac67b6fe222" data-featurable-async ></div>
+  {#- The reviews widget is heavy, so its script loads only when the reviews come within about two screens of view. #}
+  <script>
+  (function () {
+    var el = document.getElementById('featurable-63c60332-0bae-4577-84ba-9ac67b6fe222'), done = false;
+    function load() {
+      if (done) return; done = true;
+      var s = document.createElement('script'); s.src = 'https://cdn.featurable.com/widget/v2/embed.js'; s.async = true; s.charset = 'UTF-8';
+      document.body.appendChild(s);
+    }
+    function check() { if (el.getBoundingClientRect().top < innerHeight + 1500) { removeEventListener('scroll', check); load(); } }
+    addEventListener('scroll', check, { passive: true });
+    check();
+  })();
+  </script>
 </section>

@@ -46,7 +46,8 @@ export default function (eleventyConfig) {
   // 2. YouTube embeds become a click-to-play thumbnail (no player, scripts or cookies until a visitor presses play).
   //    Add data-poster="/images/..." right after the class to use a custom cover image instead of YouTube's (e.g. /videos/).
   //    Add the class "video-live" to keep YouTube's own player (its title bar and thumbnail), e.g. on /pro-partners/.
-  // 3. On Netlify, large images get an 800px version for phones from Netlify's image service (local builds are unchanged).
+  // 3. Iframes without a loading attribute get loading="lazy".
+  // 4. On Netlify, large images get an 800px version for phones from Netlify's image service (local builds are unchanged).
   const onNetlify = !!process.env.NETLIFY;
   eleventyConfig.addTransform("speed", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
@@ -59,6 +60,8 @@ export default function (eleventyConfig) {
           : `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">`) +
         `<span class="yt-play" aria-hidden="true"></span><span class="sr">Play video: ${title}</span></a>`
     );
+    // Form, booking and other embeds load only as they near the screen (forms at the top of a page still load at once).
+    content = content.replace(/<iframe(?![^>]*\sloading=)(?![^>]*googletagmanager)/g, '<iframe loading="lazy"');
     if (onNetlify) {
       content = content.replace(/<img src="(\/images\/[^"]+\.webp)"([^>]*?) width="(\d+)"/g, (m, src, mid, w) => {
         if (+w <= 900 || /srcset=/.test(mid)) return m;
