@@ -26,6 +26,8 @@ a:hover { color: var(--red-dark); }
 h1, h2, h3, h4, h5, h6 { font-family: Arial, Helvetica, sans-serif; font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; margin: 0 0 .5em; color: inherit; }
 h1 { font-size: clamp(32px, 4vw, 48px); }
 h2 { font-size: clamp(26px, 2.8vw, 38px); }
+h1.h2 { font-size: clamp(26px, 2.8vw, 38px); } /* a page's main heading styled like a section heading */
+.page h1.h2 { font-size: clamp(24px, 2.4vw, 32px); }
 h3 { font-size: clamp(20px, 1.8vw, 24px); }
 h4 { font-size: 20px; } h5, h6 { font-size: 18px; }
 p { margin: 0 0 1em; }
@@ -40,7 +42,7 @@ iframe { max-width: 100%; border: 0; }
 .wrap.narrow { max-width: 860px; }
 .sr, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip:focus { position: fixed; top: 8px; left: 8px; z-index: 1000; background: var(--white); padding: 10px 14px; }
-.label { font-size: 15px; font-weight: 700; color: var(--red); letter-spacing: .02em; margin-bottom: 8px; }
+.label { font-size: 15px; font-weight: 700; color: #D12636; /* a shade darker than --red so small labels pass contrast on the cream background */ letter-spacing: .02em; margin-bottom: 8px; }
 .label-white { color: var(--white); }
 
 /* Buttons */

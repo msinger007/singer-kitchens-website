@@ -38,7 +38,7 @@
 <style>{% inlineCss %}</style>
 <!-- Tracking: Google Tag Manager (GA4, Google Ads and call tracking are configured inside GTM; GA4 is not loaded directly),
      the Meta Pixel and the GoHighLevel chat widget. To keep the page fast they load on the visitor's first scroll, tap,
-     click or keypress, or 3 seconds after the page has loaded, whichever comes first. Pixel events are queued until then. -->
+     click or keypress (not mouse movement: Chrome sends one when any page loads), or 5 seconds after the page has loaded, whichever comes first. Pixel events are queued until then. -->
 <script>
 window.dataLayer = window.dataLayer || [];
 !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -47,7 +47,7 @@ fbq('init', '{{ site.tracking.metaPixel }}');
 fbq('track', 'PageView');
 fbq('track', 'ViewContent');
 (function () {
-  var done = false, evs = ['scroll', 'pointerdown', 'keydown', 'touchstart', 'mousemove'];
+  var done = false, evs = ['scroll', 'wheel', 'pointerdown', 'keydown', 'touchstart'];
   function add(src, attrs) {
     var s = document.createElement('script'); s.async = true; s.src = src;
     for (var k in attrs || {}) s.setAttribute(k, attrs[k]);
@@ -62,8 +62,8 @@ fbq('track', 'ViewContent');
     add('https://beta.leadconnectorhq.com/loader.js', { 'data-resources-url': 'https://beta.leadconnectorhq.com/chat-widget/loader.js', 'data-widget-id': '681ba27c752fc94411c1e515' });
   }
   evs.forEach(function (e) { addEventListener(e, load, { passive: true }); });
-  if (document.readyState === 'complete') setTimeout(load, 3000);
-  else addEventListener('load', function () { setTimeout(load, 3000); });
+  if (document.readyState === 'complete') setTimeout(load, 5000);
+  else addEventListener('load', function () { setTimeout(load, 5000); });
 })();
 </script>
 <noscript><img height="1" width="1" style="display:none" alt=""
