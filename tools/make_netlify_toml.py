@@ -61,18 +61,17 @@ for path in sorted(live):
         short = path[len('/service-area'):]
         if short not in live and short.count('/') > 2:
             add(short, path); add(short.rstrip('/'), path)
-# Attachment pages -> parent post/page
+# Attachment pages -> parent post/page. Only the pretty addresses: ?attachment_id= links are not redirected,
+# because Netlify serves the homepage file for / and skips unforced redirects there (they land on the homepage).
 for a in items:
     if a['type'] != 'attachment':
         continue
     parent = by_id.get(a['parent'])
     target = W.path_of(parent) if parent and parent['status'] == 'publish' and parent['type'] in ('page', 'post', 'service-area') else '/blog/'
-    add('/', target, {'attachment_id': str(a['id'])})
     ap = W.path_of(a)
     if ap not in live and ap not in ('/', ''):
         if not ap.startswith('/?'):
             add(ap, target)
-add('/', '/blog/', {'attachment_id': ':id'})
 # Original upload URLs -> converted WebP (images people may have linked from outside)
 manifest = json.load(open(os.path.join(ROOT, 'src', '_data', 'generated', 'images.json')))
 for orig, v in sorted(manifest.items()):
