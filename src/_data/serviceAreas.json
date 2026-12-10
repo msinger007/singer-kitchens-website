@@ -12,6 +12,6 @@
     { "name": "Slidell", "url": "/service-area/slidell/" },
     { "name": "Metairie" },
     { "name": "Jefferson" },
-    { "name": "Gretna" }
+    { "name": "Gretna", "url": "/service-area/gretna/" }
   ]
 }
