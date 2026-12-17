@@ -85,7 +85,7 @@ fbq('track', 'ViewContent');
 {% include "partials/footer.njk" %}
 {% include "partials/mobile-bar.njk" %}
 <script src="/assets/js/site.js?v={{ build.version }}" defer></script>
-{%- if forms or hasForm %}
+{%- if forms or hasForm or ('leadconnectorhq.com/widget/form/' in content) %}
 <script>
 /* GoHighLevel forms: load form_embed.js, then reload any form that finished loading before it was ready
    (a cached form often does), so the script sees every form load. Without this, repeat visits showed a blank form. */
