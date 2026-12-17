@@ -36,8 +36,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("values", (o) => Object.values(o || {}));
   eleventyConfig.addFilter("absUrl", (path, base) => new URL(path || "/", base).href);
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString());
-  eleventyConfig.addFilter("rssDate", (d) => new Date(d).toUTCString());
-  eleventyConfig.addFilter("head", (arr, n) => (arr || []).slice(0, n));
 
   // Breadcrumb trail for structured data (partials/schema.njk), from the menu in src/_data/nav.json:
   // Home > menu section > page. Blog posts sit under Kitchen Stories, portfolio projects under Design Portfolio.
