@@ -559,7 +559,7 @@ h2.big { font-size: clamp(32px, 3.6vw, 46px); }
   .mobile-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: var(--white); border-top: 1px solid var(--line); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
   .mobile-bar .btn { padding: 14px 6px; font-size: 16px; }
   /* Leave the bottom-right corner free for the GoHighLevel chat bubble, which the chat script pins there. */
-  .mobile-bar { grid-template-columns: 1fr 2fr; padding-right: calc(84px + env(safe-area-inset-right)); }
+  .mobile-bar { padding-right: calc(84px + env(safe-area-inset-right)); }
   .ghl-form iframe { min-height: 1000px; }
   table { display: block; overflow-x: auto; }
 }
