@@ -220,6 +220,21 @@
   status = 301
 
 [[redirects]]
+  from = "/testimonial/*"
+  to = "/reviews/"
+  status = 301
+
+[[redirects]]
+  from = "/news/feed"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
+  from = "/news/feed/"
+  to = "/blog/"
+  status = 301
+
+[[redirects]]
   from = "/2021-design-trends-topping-everyones-wish-lists/feed/"
   to = "/2021-design-trends-topping-everyones-wish-lists/"
   status = 301

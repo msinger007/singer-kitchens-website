@@ -3,7 +3,7 @@
   "layout": "layouts/post.njk",
   "title": "4 Kitchen Upgrades That Answer Your Family’s 2020 Needs Just in Time for the Holidays!",
   "seoTitle": "4 Kitchen Upgrades That Answer Your Family’s 2020 Needs Just in Time for the Holidays!",
-  "description": "In 2020, we’re spending more time at home and noticing more things we’d like to change, particularly in our kitchens. These 4 upgrades help answer the needs of our new at-home ways.",
+  "description": "Spending more time at home shows what you'd like to change in your kitchen. These 4 upgrades help answer the needs of a family that's home more.",
   "date": "2020-11-17T13:01:12",
   "modified": "2020-11-18 17:21:40",
   "permalink": "/4-kitchen-upgrades-that-answer-your-familys-2020-needs-just-in-time-for-the-holidays/",

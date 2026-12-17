@@ -3,7 +3,7 @@
   "layout": "layouts/post.njk",
   "title": "Great renovations often start with small details (like kitchen hardware)",
   "seoTitle": "Great renovations often start with small details (like kitchen hardware)",
-  "description": "Sometimes, big projects start with little details.Take a kitchen renovation, for instance. Start with a tired, worn-out, 80s-style, brown, closed-off kitchen with dated everything.",
+  "description": "Big kitchen renovations often start with small details, like hardware. See how a tired, closed-off 80s-style kitchen was transformed.",
   "date": "2022-10-21T05:17:47",
   "modified": "2022-10-21 05:37:32",
   "permalink": "/great-renovations-often-start-with-small-details-like-kitchen-hardware/",
