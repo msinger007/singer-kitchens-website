@@ -42,6 +42,7 @@ for n in (8, 9):
 for p in ('category', 'tag', 'author'):
     add('/%s/*' % p, '/blog/')
 add('/feed', '/blog/'); add('/feed/', '/blog/'); add('/comments/feed/', '/blog/'); add('/blog/feed/', '/blog/')
+add('/testimonial/*', '/reviews/'); add('/news/feed', '/blog/'); add('/news/feed/', '/blog/')
 for path in sorted(live):
     if path != '/':
         add(path + 'feed/', path)

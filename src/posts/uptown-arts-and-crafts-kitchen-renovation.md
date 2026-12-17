@@ -3,7 +3,7 @@
   "layout": "layouts/post.njk",
   "title": "Arts and Crafts Charm Restored: Kathleen’s Kitchen Story",
   "seoTitle": "Arts and Crafts Charm Restored: Kathleen’s Kitchen Story",
-  "description": "Discover how Kathleen transformed her Uptown New Orleans Arts & Crafts bungalow with a simple, symmetrical, and beautifully updated kitchen design. With classic shaker cabinets, curated finishes, and smart solutions by Singer Kitchens, her historic home finally reflects the charm she always envisioned.",
+  "description": "See how Kathleen restored the charm of her Uptown New Orleans Arts and Crafts bungalow with a symmetrical kitchen, shaker cabinets and curated finishes.",
   "date": "2025-09-18T22:16:49",
   "modified": "2026-02-11 22:05:09",
   "permalink": "/uptown-arts-and-crafts-kitchen-renovation/",

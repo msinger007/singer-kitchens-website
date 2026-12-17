@@ -1,8 +1,8 @@
 ---json
 {
   "layout": "layouts/post.njk",
-  "title": "Matte or Gloss Kitchen, Which One, Pros and Cons, the Answer",
-  "seoTitle": "Matte or Gloss Kitchen, Which OnePros and Cons, the Answer",
+  "title": "Matte or Gloss Kitchen: Pros, Cons and Which to Choose",
+  "seoTitle": "Matte or Gloss Kitchen: Pros, Cons and Which to Choose",
   "description": "in this article, we are going to look at whether a gloss kitchen or a matte kitchen could be the perfect choice for your design and needs.",
   "date": "2019-10-16T14:51:08",
   "modified": "2019-10-21 17:48:44",

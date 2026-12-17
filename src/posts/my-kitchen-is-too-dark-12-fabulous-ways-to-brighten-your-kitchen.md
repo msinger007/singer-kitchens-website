@@ -2,7 +2,7 @@
 {
   "layout": "layouts/post.njk",
   "title": "My Kitchen Is Too Dark! - 12 Fabulous Ways to Brighten Your Kitchen",
-  "seoTitle": "Brighten Up - 12 Fabulous Ways to Brighten Your Kitchen| Singer Kitchens",
+  "seoTitle": "Brighten Up: 12 Ways to Brighten Your Kitchen | Singer Kitchens",
   "description": "Here are 12 way to brighten your kitchen, so you can feel inspired and creative with your culinary style in your kitchen space",
   "date": "2019-09-11T21:43:34",
   "modified": "2019-09-12 14:47:48",

@@ -3,7 +3,7 @@
   "layout": "layouts/post.njk",
   "title": "Old Metairie Kitchen Goes Remarkably Retro While Adding Space and Storage",
   "seoTitle": "Old Metairie Kitchen Goes Remarkably Retro While Adding Space and Storage",
-  "description": "For Uptown Resident Rudy, renovating the kitchen of his childhood home in Old Metairie was a labor of love, a tribute to his mother, and a nod to mid-century retro style.",
+  "description": "Rudy renovated the kitchen of his childhood home in Old Metairie as a tribute to his mother and a nod to mid-century retro style.",
   "date": "2020-09-23T13:26:39",
   "modified": "2023-08-10 17:02:00",
   "permalink": "/old-metairie-kitchen-goes-remarkably-retro-while-adding-space-and-storage/",

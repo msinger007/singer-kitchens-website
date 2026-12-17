@@ -25,7 +25,8 @@
     "alt": "Design-inspiration",
     "orig": "2020/07/design-inspiration.jpg",
     "override": false
-  }
+  },
+  "noindex": true
 }
 ---
 <div class="post-body"><p>Our world has seen a lot of change over the past few months.</p>

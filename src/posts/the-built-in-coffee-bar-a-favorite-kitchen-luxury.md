@@ -3,7 +3,7 @@
   "layout": "layouts/post.njk",
   "title": "The Built-In Coffee Bar: A Favorite Kitchen Luxury",
   "seoTitle": "The Built-In Coffee Bar: A Favorite Kitchen Luxury",
-  "description": "For homeowners who love making their own coffee — and have realized they like it better than what they get when they go out — a built-in coffee bar gives that daily ritual a proper home.",
+  "description": "For homeowners who love making their own coffee, a built-in coffee bar gives that daily ritual a proper home in the kitchen.",
   "date": "2026-06-29T12:48:19",
   "modified": "2026-07-02 16:49:08",
   "permalink": "/the-built-in-coffee-bar-a-favorite-kitchen-luxury/",
