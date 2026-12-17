@@ -1,0 +1,76 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+{#- A plain-text guide to the site for AI assistants and search tools (the llms.txt convention).
+    Addresses, phones, hours and service areas come from src/_data, so they stay in step with the site. #}
+# Singer Kitchens
+
+> Singer Kitchens is a family-owned kitchen remodeling, kitchen design and cabinet company serving Greater New Orleans and the Northshore of Louisiana since {{ site.founded }}. It has two showrooms, in New Orleans (Mid-City) and Mandeville, and designs, supplies and installs kitchens, cabinets, countertops, bathrooms, closets and storage.
+
+- Founded in New Orleans in {{ site.founded }} by Max Singer and family-owned for four generations.
+- Services: full kitchen remodeling and renovation, kitchen design (3D design renderings included with semi-custom cabinets), quick kitchen refreshes, small kitchen remodels, bathroom remodeling and design, custom closets and storage solutions.
+- Cabinets: all-wood semi-custom cabinets (Diamond Distinction, Diamond Vibe, Decora, Fabuwood, Kitchen Craft) and stock cabinets (Aristokraft, Mantra, North Point; North Point and Mantra available for quick-ship delivery). Cabinets can also be bought for projects homeowners or contractors handle themselves.
+- Countertops: a wide selection of in-stock stone, priced by the square foot, so customers pay only for what they use.
+- Financing: 0% interest financing available for 12, 24 or 60 months (see the financing page for terms).
+- Main phone: {{ site.phone }}. Email: {{ site.email }}.
+- Book a consultation: {{ site.url }}{{ site.consultUrl }}
+
+## Showrooms
+{% for s in showrooms %}
+- {{ s.name }}: {{ s.street }} {{ s.note | safe }}, {{ s.city }}, {{ s.region }} {{ s.zip }}. Phone {{ s.phone }}. Hours: {{ s.hoursLine }}; closed Sunday.
+{%- endfor %}
+
+## Service area
+
+Louisiana: {% for a in serviceAreas.areas %}{{ a.name }}{% if not loop.last %}, {% endif %}{% endfor %}.
+
+## How a project works
+{% for st in process.steps %}
+{{ st.n }}. {{ st.title | safe }}: {{ st.lead | safe }}
+{%- endfor %}
+
+## Main pages
+
+- [Home]({{ site.url }}/): Overview of Singer Kitchens
+- [About]({{ site.url }}/about/): Company history since {{ site.founded }} and the Singer family
+- [Showrooms]({{ site.url }}/showrooms/): Addresses, hours and directions for both showrooms
+- [Kitchen Remodeling]({{ site.url }}/remodeling/): Full kitchen remodels in New Orleans, Mandeville and Covington
+- [Kitchen Design]({{ site.url }}/kitchen-design/): Working with a Singer Kitchens designer
+- [Kitchen Cabinets]({{ site.url }}/kitchen-cabinets/): Semi-custom and stock cabinet brands
+- [Countertops]({{ site.url }}/countertops/): Countertop materials and pricing approach
+- [Our Process]({{ site.url }}/our-process/): The four-step process from first call to design presentation
+- [Design Portfolio]({{ site.url }}/portfolio/): Completed kitchen projects
+- [Reviews]({{ site.url }}/reviews/): Customer reviews
+- [Financing]({{ site.url }}/financing/): 0% interest financing options
+- [Kitchen Remodeling FAQs]({{ site.url }}/kitchen-remodeling-faqs/): Cost, timing, design and getting started
+- [Request a Consultation]({{ site.url }}{{ site.consultUrl }}): Contact form
+
+## Service-area pages
+{% for a in serviceAreas.areas %}{% if a.url %}
+- [Kitchen remodeling and design in {{ a.name }}, LA]({{ site.url }}{{ a.url }})
+{%- endif %}{% endfor %}
+
+## More services
+
+- [Quick Refresh]({{ site.url }}/quick-refresh/): Faster, smaller kitchen updates
+- [Small Kitchen Remodeling]({{ site.url }}/small-kitchen-remodeling/)
+- [Bathrooms]({{ site.url }}/bathrooms/): Bathroom remodeling and design
+- [Closets]({{ site.url }}/closets/): Custom closets
+- [Storage Solutions]({{ site.url }}/storage-solutions/)
+- [Pro Partners]({{ site.url }}/pro-partners/): For builders, contractors and designers
+
+## Learn
+
+- [Kitchen Stories (blog)]({{ site.url }}/blog/)
+- [Videos]({{ site.url }}/videos/): Customer stories and kitchen tours
+- [Kitchen Renovation ROI]({{ site.url }}/kitchen-renovation-roi/)
+- [Kitchen Design Trends]({{ site.url }}/top-kitchen-design-trends/)
+- [Kitchen Design Checklist]({{ site.url }}/kitchen-design-checklist/)
+- [Cabinet Painting vs. Remodeling]({{ site.url }}/cabinet-repainting-vs-remodeling/)
+
+## Optional
+
+- [Sitemap]({{ site.url }}/sitemap.xml): Every page on the site
+- [Facebook]({{ site.social.facebook }})
+- [Instagram]({{ site.social.instagram }})
