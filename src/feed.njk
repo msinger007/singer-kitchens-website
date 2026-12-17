@@ -1,0 +1,34 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>Singer Kitchens: Kitchen Stories</title>
+  <link>{{ "/blog/" | absUrl(site.url) }}</link>
+  <atom:link href="{{ "/feed.xml" | absUrl(site.url) }}" rel="self" type="application/rss+xml"/>
+  <description>Kitchen remodeling stories, design ideas and tips from Singer Kitchens, serving New Orleans and the Northshore since 1928.</description>
+  <language>en-us</language>
+  {%- if collections.posts.length %}
+  <lastBuildDate>{{ collections.posts[0].date | rssDate }}</lastBuildDate>
+  {%- endif %}
+  <image><url>{{ "/images/logo/favicon-192.png" | absUrl(site.url) }}</url><title>Singer Kitchens: Kitchen Stories</title><link>{{ "/blog/" | absUrl(site.url) }}</link></image>
+{%- for post in collections.posts | head(30) %}
+  {%- set link = post.url | absUrl(site.url) %}
+  <item>
+    <title>{{ post.data.title }}</title>
+    <link>{{ link }}</link>
+    <guid isPermaLink="true">{{ link }}</guid>
+    <pubDate>{{ post.date | rssDate }}</pubDate>
+    {%- for c in post.data.categories or [] %}
+    <category>{{ c }}</category>
+    {%- endfor %}
+    <description>{% if post.data.image %}&lt;p&gt;&lt;img src="{{ post.data.image.src | absUrl(site.url) }}" alt="{{ post.data.image.alt }}" width="{{ post.data.image.w }}" height="{{ post.data.image.h }}"&gt;&lt;/p&gt;{% endif %}&lt;p&gt;{{ post.data.description or post.data.excerpt }}&lt;/p&gt;&lt;p&gt;&lt;a href="{{ link }}"&gt;Read the full story&lt;/a&gt;&lt;/p&gt;</description>
+    {%- if post.data.image %}
+    <media:content url="{{ post.data.image.src | absUrl(site.url) }}" medium="image" width="{{ post.data.image.w }}" height="{{ post.data.image.h }}"/>
+    {%- endif %}
+  </item>
+{%- endfor %}
+</channel>
+</rss>

@@ -41,7 +41,7 @@ for n in (8, 9):
 # WordPress-only paths
 for p in ('category', 'tag', 'author'):
     add('/%s/*' % p, '/blog/')
-add('/feed', '/blog/'); add('/feed/', '/blog/'); add('/comments/feed/', '/blog/'); add('/blog/feed/', '/blog/')
+add('/feed', '/feed.xml'); add('/feed/', '/feed.xml'); add('/comments/feed/', '/blog/'); add('/blog/feed/', '/feed.xml')
 for path in sorted(live):
     if path != '/':
         add(path + 'feed/', path)

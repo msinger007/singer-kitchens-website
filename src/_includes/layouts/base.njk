@@ -18,6 +18,7 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 {%- endif %}
 <link rel="canonical" href="{{ canonical }}">
+<link rel="alternate" type="application/rss+xml" title="Singer Kitchens: Kitchen Stories" href="/feed.xml">
 <meta property="og:locale" content="en_US">
 <meta property="og:type" content="{{ 'article' if layout == 'layouts/post.njk' else ('website' if page.url == '/' else 'article') }}">
 <meta property="og:title" content="{{ ogTitle or (pageTitle if page.url == '/' else title) }}">
