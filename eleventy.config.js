@@ -35,6 +35,28 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
   eleventyConfig.addFilter("absUrl", (path, base) => new URL(path || "/", base).href);
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString());
+
+  // Breadcrumb trail for structured data (partials/schema.njk), from the menu in src/_data/nav.json:
+  // Home > menu section > page. Blog posts sit under Kitchen Stories, portfolio projects under Design Portfolio.
+  const nav = JSON.parse(fs.readFileSync("src/_data/nav.json", "utf8"));
+  const sectionHub = { "About": "/about/", "Kitchens": "/kitchens/", "Cabinets & Countertops": "/cabinets/", "Learn": "/blog/" };
+  const decode = (s) => String(s || "").replace(/&amp;/g, "&").replace(/&#39;|&#x27;/g, "'");
+  eleventyConfig.addFilter("breadcrumbs", (url, title, layout) => {
+    const trail = [{ name: "Home", url: "/" }];
+    if (!url || url === "/") return trail;
+    const add = (name, u) => { if (!trail.some((t) => t.url === u)) trail.push({ name: decode(name), url: u }); };
+    if (layout === "layouts/post.njk") add("Kitchen Stories", "/blog/");
+    else if (url.startsWith("/portfolio/") && url !== "/portfolio/") add("Design Portfolio", "/portfolio/");
+    let label = null;
+    for (const item of nav.main) {
+      for (const child of item.children || []) {
+        if (child.url === url) { label = child.label; if (sectionHub[item.label] && sectionHub[item.label] !== url) add(item.label, sectionHub[item.label]); }
+      }
+      if (item.url === url) label = item.label;
+    }
+    add(label || title, url);
+    return trail;
+  });
   eleventyConfig.addFilter("niceDate", (d) =>
     new Date(d).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
   );
@@ -49,6 +71,24 @@ export default function (eleventyConfig) {
   // 3. Iframes without a loading attribute get loading="lazy".
   // 4. On Netlify, large images get an 800px version for phones from Netlify's image service (local builds are unchanged).
   const onNetlify = !!process.env.NETLIFY;
+  // FAQ structured data for pages built with the .sk-faq question list (e.g. /kitchen-remodeling-faqs/),
+  // read from the questions and answers on the page so it always matches what visitors see.
+  // Pages that already carry FAQPage data (the service-area pages) are left alone.
+  eleventyConfig.addTransform("faqSchema", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html") || !content.includes('class="sk-faq-answer"') || content.includes('"FAQPage"')) return content;
+    const text = (h) => h
+      .replace(/<a [^>]*>\s*Source:[^<]*<\/a>/g, "")
+      .replace(/<\/(p|li|div)>|<br\s*\/?>/g, " ")
+      .replace(/<[^>]+>/g, "")
+      .replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"')
+      .replace(/\s+/g, " ").trim();
+    const qa = [...content.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<div class="sk-faq-answer">([\s\S]*?)<\/div><\/details>/g)]
+      .map(([, q, a]) => ({ "@type": "Question", name: text(q), acceptedAnswer: { "@type": "Answer", text: text(a) } }))
+      .filter((x) => x.name && x.acceptedAnswer.text);
+    if (!qa.length) return content;
+    const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qa };
+    return content.replace("</head>", `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n</head>`);
+  });
   eleventyConfig.addTransform("speed", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
     content = content.replace(

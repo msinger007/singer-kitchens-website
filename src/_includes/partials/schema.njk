@@ -10,10 +10,24 @@
       "url": "{{ site.url }}/",
       "logo": "{{ site.url }}/images/logo/singer-kitchens-since-1928.png",
       "telephone": "+1-504-539-4605",
+      "email": "{{ site.email }}",
+      "description": "Family-owned kitchen remodeling, kitchen design and cabinet company serving Greater New Orleans and the Northshore of Louisiana since 1928, with showrooms in New Orleans and Mandeville.",
       "foundingDate": "1928",
+      "foundingLocation": { "@type": "Place", "name": "New Orleans, Louisiana" },
+      "founder": { "@type": "Person", "name": "Max Singer" },
+      "areaServed": [{% for a in serviceAreas.areas %}{ "@type": "City", "name": {{ (a.name ~ ", LA") | json | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}],
       "sameAs": ["{{ site.social.facebook }}", "{{ site.social.instagram }}"],
       "department": [{% for s in showrooms %}{ "@id": "{{ site.url }}/showrooms/#{{ s.id }}" }{% if not loop.last %}, {% endif %}{% endfor %}]
-    }{% if page.url == "/" or page.url == "/showrooms/" %},
+    }{% if page.url == "/" %},
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "url": "{{ site.url }}/",
+      "name": "Singer Kitchens",
+      "alternateName": "Singer Kitchens New Orleans",
+      "publisher": { "@id": "{{ orgId }}" },
+      "inLanguage": "en-US"
+    }{% endif %}{% if page.url == "/" or page.url == "/showrooms/" %},
     {%- for s in showrooms %}
     {
       "@type": "HomeAndConstructionBusiness",
@@ -96,6 +110,31 @@
         { "@type": "ListItem", "position": {{ loop.index }}, "name": {{ (a.name ~ ", LA") | json | safe }}, "url": "{{ a.url | absUrl(site.url) }}" }{% if not loop.last %},{% endif %}{% endfor %}
       ]
     }{% endif %}
+    {%- set svc = schemaServices[page.url] %}{% if svc %},
+    {
+      "@type": "Service",
+      "@id": "{{ page.url | absUrl(site.url) }}#service",
+      "name": {{ title | json | safe }},
+      "serviceType": {{ svc | json | safe }},
+      {%- if description %}"description": {{ description | json | safe }},{% endif %}
+      "url": "{{ page.url | absUrl(site.url) }}",
+      "provider": { "@id": "{{ orgId }}" },
+      "areaServed": [{% for a in serviceAreas.areas %}{ "@type": "City", "name": {{ (a.name ~ ", LA") | json | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}]
+    }{% endif %}{% if page.url == "/about/" or page.url == site.consultUrl %},
+    {
+      "@type": "{{ 'AboutPage' if page.url == '/about/' else 'ContactPage' }}",
+      "@id": "{{ page.url | absUrl(site.url) }}#webpage",
+      "url": "{{ page.url | absUrl(site.url) }}",
+      "name": {{ (seoTitle or title) | json | safe }},
+      "about": { "@id": "{{ orgId }}" }
+    }{% endif %}
+    {%- if not (cityPage or subService or serviceHub) %}{% set crumbs = page.url | breadcrumbs(title, layout) %}{% if crumbs.length > 1 %},
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [{% for c in crumbs %}
+        { "@type": "ListItem", "position": {{ loop.index }}, "name": {{ c.name | json | safe }}, "item": "{{ c.url | absUrl(site.url) }}" }{% if not loop.last %},{% endif %}{% endfor %}
+      ]
+    }{% endif %}{% endif %}
   ]
 }
 </script>
