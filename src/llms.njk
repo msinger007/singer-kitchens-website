@@ -18,7 +18,7 @@ eleventyExcludeFromCollections: true
 
 ## Showrooms
 {% for s in showrooms %}
-- {{ s.name }}: {{ s.street }} {{ s.note | safe }}, {{ s.city }}, {{ s.region }} {{ s.zip }}. Phone {{ s.phone }}. Hours: {{ s.hoursLine }}; closed Sunday.
+- {{ s.name }}: {{ s.street }} {{ s.note | safe }}, {{ s.city }}, {{ s.region }} {{ s.zip }}. Phone {{ s.phone }}. Hours: {{ s.hoursLine }}; closed Sunday. Google Maps: {{ s.profiles.googleMaps }}
 {%- endfor %}
 
 ## Service area
@@ -74,3 +74,5 @@ Louisiana: {% for a in serviceAreas.areas %}{{ a.name }}{% if not loop.last %}, 
 - [Sitemap]({{ site.url }}/sitemap.xml): Every page on the site
 - [Facebook]({{ site.social.facebook }})
 - [Instagram]({{ site.social.instagram }})
+- [YouTube]({{ site.social.youtube }})
+- [Houzz]({{ site.social.houzz }})

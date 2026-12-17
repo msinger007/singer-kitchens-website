@@ -33,6 +33,7 @@ export default function (eleventyConfig) {
   });
   eleventyConfig.addFilter("imgSrc", (file) => (images[file] || {}).src || "");
   eleventyConfig.addFilter("json", (v) => JSON.stringify(v));
+  eleventyConfig.addFilter("values", (o) => Object.values(o || {}));
   eleventyConfig.addFilter("absUrl", (path, base) => new URL(path || "/", base).href);
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString());
 

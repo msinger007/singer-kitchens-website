@@ -19,6 +19,7 @@
     "lat": 29.976071,
     "lng": -90.099626,
     "directions": "https://www.google.com/maps/dir/?api=1&destination=231+N+Carrollton+Ave,+New+Orleans,+LA+70119",
+    "profiles": { "googleMaps": "https://maps.app.goo.gl/6BuhUiDpLgRk6RDU8", "bbb": "https://www.bbb.org/us/la/new-orleans/profile/kitchen-cabinets-and-equipment/singer-kitchens-0985-22127" },
     "photos": [
       { "file": "2026/11/new-orleans-showroom.webp", "alt": "Singer Kitchens New Orleans showroom on N. Carrollton Ave.: a cream brick building with red Singer Kitchens signs, large windows and parking out front" }
     ]
@@ -43,6 +44,7 @@
     "lat": 30.356077,
     "lng": -90.066775,
     "directions": "https://www.google.com/maps/dir/?api=1&destination=316+Girod+St,+Mandeville,+LA+70448",
+    "profiles": { "googleMaps": "https://maps.app.goo.gl/JhyW9WDJ5GZLcuZJA", "bbb": "https://www.bbb.org/us/la/mandeville/profile/kitchen-cabinets-and-equipment/singer-kitchens-0985-22127/addressId/70680" },
     "photos": [
       { "file": "2026/11/mandeville-showroom.webp", "alt": "Singer Kitchens Mandeville showroom on Girod Street: a cream cottage with a striped awning, front porch and Singer Kitchens sign" }
     ]
