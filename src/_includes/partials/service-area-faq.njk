@@ -5,7 +5,7 @@
     showroom (default "mandeville"). The FAQPage structured data below is built from the same list,
     so the visible answers and the schema always match. -#}
 {%- set city = serviceArea | replace(", LA", "") %}
-{%- set cityUrl = "/service-area/" ~ (city | lower) ~ "/" %}
+{%- set cityUrl = "/service-area/" ~ (city | lower | replace(" ", "-")) ~ "/" %}
 {#- Nunjucks' selectattr has no "equalto" test, so look the showroom up by id explicitly. -#}
 {%- set srId = showroom or "mandeville" %}
 {%- set sr = null %}
