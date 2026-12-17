@@ -86,7 +86,25 @@ fbq('track', 'ViewContent');
 {% include "partials/mobile-bar.njk" %}
 <script src="/assets/js/site.js?v={{ build.version }}" defer></script>
 {%- if forms or hasForm %}
-<script src="https://link.msgsndr.com/js/form_embed.js" defer></script>
+<script>
+/* GoHighLevel forms: load form_embed.js, then reload any form that finished loading before it was ready
+   (a cached form often does), so the script sees every form load. Without this, repeat visits showed a blank form. */
+(function () {
+  function reloadEarly() {
+    document.querySelectorAll('iframe[data-ghl-early]').forEach(function (f) {
+      f.removeAttribute('data-ghl-early'); f.src = f.src;
+    });
+  }
+  var s = document.createElement('script');
+  s.src = 'https://link.msgsndr.com/js/form_embed.js';
+  s.onload = function () {
+    window.ghlFormReady = true;
+    if (document.readyState === 'complete') setTimeout(reloadEarly, 0);
+    else addEventListener('load', function () { setTimeout(reloadEarly, 0); });
+  };
+  document.body.appendChild(s);
+})();
+</script>
 {%- endif %}
 <script>
 document.addEventListener("click", function(e) {

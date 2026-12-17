@@ -101,8 +101,13 @@ export default function (eleventyConfig) {
           : `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">`) +
         `<span class="yt-play" aria-hidden="true"></span><span class="sr">Play video: ${title}</span></a>`
     );
-    // Form, booking and other embeds load only as they near the screen (forms at the top of a page still load at once).
-    content = content.replace(/<iframe(?![^>]*\sloading=)(?![^>]*googletagmanager)/g, '<iframe loading="lazy"');
+    // GoHighLevel forms: form_embed.js must be running when the form finishes loading, or the form stays blank.
+    // A cached form can load before the script does, so mark any form that loads first; the loader in
+    // layouts/base.njk reloads those once the script is ready. They are not lazy-loaded, so their timing stays predictable.
+    content = content.replace(/<iframe(?=[^>]*leadconnectorhq\.com\/widget\/form\/)/g,
+      '<iframe data-ghl-form onload="if(!window.ghlFormReady)this.setAttribute(\'data-ghl-early\',\'\')"');
+    // Booking and other embeds load only as they near the screen (forms at the top of a page still load at once).
+    content = content.replace(/<iframe(?![^>]*\sloading=)(?![^>]*googletagmanager)(?![^>]*data-ghl-form)/g, '<iframe loading="lazy"');
     if (onNetlify) {
       content = content.replace(/<img src="(\/images\/[^"]+\.webp)"([^>]*?) width="(\d+)"/g, (m, src, mid, w) => {
         if (+w <= 900 || /srcset=/.test(mid)) return m;
