@@ -16,7 +16,7 @@
       "foundingLocation": { "@type": "Place", "name": "New Orleans, Louisiana" },
       "founder": { "@type": "Person", "name": "Max Singer" },
       "areaServed": [{% for a in serviceAreas.areas %}{ "@type": "City", "name": {{ (a.name ~ ", LA") | json | safe }} }{% if not loop.last %}, {% endif %}{% endfor %}],
-      "sameAs": ["{{ site.social.facebook }}", "{{ site.social.instagram }}"],
+      "sameAs": {{ site.social | values | json | safe }},
       "department": [{% for s in showrooms %}{ "@id": "{{ site.url }}/showrooms/#{{ s.id }}" }{% if not loop.last %}, {% endif %}{% endfor %}]
     }{% if page.url == "/" %},
     {
@@ -50,7 +50,8 @@
       "openingHoursSpecification": [{% for h in s.openingHours %}
         { "@type": "OpeningHoursSpecification", "dayOfWeek": {{ h.days | json | safe }}, "opens": "{{ h.opens }}", "closes": "{{ h.closes }}" }{% if not loop.last %},{% endif %}{% endfor %}
       ],
-      "hasMap": "{{ s.directions }}"
+      "hasMap": "{{ s.profiles.googleMaps or s.directions }}",
+      "sameAs": {{ s.profiles | values | json | safe }}
     }{% if not loop.last %},{% endif %}
     {%- endfor %}{% endif %}{% if layout == "layouts/post.njk" %},
     {

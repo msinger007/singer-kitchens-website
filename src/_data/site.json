@@ -10,7 +10,10 @@
   "founded": "1928",
   "social": {
     "facebook": "https://www.facebook.com/SingerKitchens",
-    "instagram": "https://www.instagram.com/singerkitchensnola"
+    "instagram": "https://www.instagram.com/singerkitchensnola",
+    "youtube": "https://www.youtube.com/@singerkitchens1689",
+    "houzz": "https://www.houzz.com/pro/singer-kitchens/singer-kitchens",
+    "bbb": "https://www.bbb.org/us/la/new-orleans/profile/kitchen-cabinets-and-equipment/singer-kitchens-0985-22127"
   },
   "hours": [
     { "days": "Monday – Friday:", "time": "10 AM – 5PM" },
