@@ -1,7 +1,6 @@
 {
   "_note": "Pages that describe one service get Service structured data (see partials/schema.njk). Key: page URL. Value: the service type.",
   "/remodeling/": "Kitchen remodeling",
-  "/kitchens/": "Kitchen renovation",
   "/kitchen-design/": "Kitchen design",
   "/small-kitchen-remodeling/": "Small kitchen remodeling",
   "/quick-refresh/": "Kitchen and bath refresh",

@@ -651,7 +651,17 @@
 
 [[redirects]]
   from = "/kitchens/feed/"
-  to = "/kitchens/"
+  to = "/kitchen-design/"
+  status = 301
+
+[[redirects]]
+  from = "/kitchens/"
+  to = "/kitchen-design/"
+  status = 301
+
+[[redirects]]
+  from = "/kitchens"
+  to = "/kitchen-design/"
   status = 301
 
 [[redirects]]

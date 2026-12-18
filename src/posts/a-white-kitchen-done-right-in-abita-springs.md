@@ -46,7 +46,7 @@ Margo was familiar with Singer Kitchens already thanks to her previous research 
 <p>This is what we love! The ‘stars’ seemed to align with this renovation project.<br>
 <h2>Making Margo’s Design Goals Reality</h2><br>
 We quickly got to work evaluating Margo’s existing kitchen, understanding her vision, and dreaming up possibilities while working within the kitchen’s existing footprint.</p>
-<p>We used our SingerSight 3-D <a href="/kitchens/">design</a> software to conceptualize and tweak a virtual design that would help Margo and Brent visualize the new kitchen and make changes based on their preferences.</p>
+<p>We used our SingerSight 3-D <a href="/kitchen-design/">design</a> software to conceptualize and tweak a virtual design that would help Margo and Brent visualize the new kitchen and make changes based on their preferences.</p>
 <p>As part of the remodel, we:<br>
 <ul><br>
 <li>Added and extended white <a href="/kitchen-cabinets/">cabinetry</a> up to the ceiling to create additional storage</li><br>

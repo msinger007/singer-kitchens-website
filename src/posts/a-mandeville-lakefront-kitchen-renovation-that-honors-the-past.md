@@ -34,7 +34,7 @@ Overlooking Lake Pontchartrain in Old Mandeville stands a magnificent home built
 <p>Her goal was to create a feeling of <strong>approachable luxury</strong>, a space that was beautiful and sophisticated but never too formal to enjoy.<br>
 <h3><strong>Thoughtful Design Begins with Understanding</strong></h3><br>
 When her architect completed the plans, a friend encouraged her to visit Holly at Singer Kitchens.</p>
-<p>At Singer Kitchens, we believe great kitchen design goes beyond simply filling a space with cabinets and countertops. It's about understanding how a family lives, what matters most to them, and how thoughtful design can make everyday life better.</p>
+<p>At Singer Kitchens, we believe great <a href="/kitchen-design/">kitchen design</a> goes beyond simply filling a space with cabinets and countertops. It's about understanding how a family lives, what matters most to them, and how thoughtful design can make everyday life better.</p>
 <p>Holly began by reviewing the architectural plans and asking questions about how the family would use the kitchen, their storage needs and what they hoped to achieve.</p>
 <p>After carefully considering the plans and listening to her client's goals, Holly saw opportunities to improve the design.</p>
 <p><strong>"We can make this better,"</strong> she told her.</p>

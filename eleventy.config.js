@@ -40,7 +40,7 @@ export default function (eleventyConfig) {
   // Breadcrumb trail for structured data (partials/schema.njk), from the menu in src/_data/nav.json:
   // Home > menu section > page. Blog posts sit under Kitchen Stories, portfolio projects under Design Portfolio.
   const nav = JSON.parse(fs.readFileSync("src/_data/nav.json", "utf8"));
-  const sectionHub = { "About": "/about/", "Kitchens": "/kitchens/", "Cabinets & Countertops": "/cabinets/", "Learn": "/blog/" };
+  const sectionHub = { "About": "/about/", "Kitchens": "/remodeling/", "Cabinets & Countertops": "/cabinets/", "Learn": "/blog/" };
   const decode = (s) => String(s || "").replace(/&amp;/g, "&").replace(/&#39;|&#x27;/g, "'");
   eleventyConfig.addFilter("breadcrumbs", (url, title, layout) => {
     const trail = [{ name: "Home", url: "/" }];

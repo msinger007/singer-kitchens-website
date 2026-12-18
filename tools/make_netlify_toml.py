@@ -24,7 +24,8 @@ def add(frm, to, query=None, force=False):
 
 # Site-plan strays
 add('/home', '/'); add('/home/', '/')
-# /kitchen-design/ is published as its own page (not redirected to /kitchens/)
+# /kitchens/ (the 2018 kitchen design page) was retired in favor of /kitchen-design/
+add('/kitchens/', '/kitchen-design/'); add('/kitchens', '/kitchen-design/')
 # Retired WordPress pages (pre-launch cleanup, see reports/seo-cleanup.md): test page, expired giveaway, empty or thin pages
 for frm, to in [('/slider-page-test/', '/'), ('/kitchen-accessory-giveaway/', '/request-consultation/'), ('/contact/', '/request-consultation/'), ('/happy-customers/', '/reviews/'), ('/hardware/', '/kitchen-cabinets/'), ('/installation/', '/our-process/')]:
     add(frm, to); add(frm.rstrip('/'), to)
