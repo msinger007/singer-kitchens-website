@@ -38,7 +38,7 @@
 Right now, in order to best — and most safely — serve you, we’re offering kitchen, closet, and bathroom design inspiration by appointment.</p>
 <p>We love meeting with our clients in person!</p>
 <p><img src="/images/2020/07/design-by-appointment.webp" alt="Design by appointment" width="1200" height="628" fetchpriority="high"></p>
-<p>Meeting one-on-one with a design specialist helps you <em>see</em> and <em>feel </em>the difference in our <a href="/cabinets/">high-quality cabinetry</a> and <a href="/countertops/">countertops</a>. You can also get a first-hand look at our <a href="/kitchens/">kitchen</a>, <a href="/bathrooms/">bathroom</a>, and <a href="/closets/">closet</a> design models for inspiration in your home remodeling project. Our showrooms are creative spaces that help you, the visionary, create the magic of a dream remodel in your home.<br>
+<p>Meeting one-on-one with a design specialist helps you <em>see</em> and <em>feel </em>the difference in our <a href="/cabinets/">high-quality cabinetry</a> and <a href="/countertops/">countertops</a>. You can also get a first-hand look at our <a href="/kitchen-design/">kitchen</a>, <a href="/bathrooms/">bathroom</a>, and <a href="/closets/">closet</a> design models for inspiration in your home remodeling project. Our showrooms are creative spaces that help you, the visionary, create the magic of a dream remodel in your home.<br>
 <h2>Tips for Making the Best of Your Singer Design Consultation Appointment</h2><br>
 For the most success in your (free!) design consultation appointment at one of our showrooms, here are a few tips to keep in mind:<br>
 <ol><br>

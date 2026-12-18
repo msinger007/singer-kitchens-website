@@ -53,6 +53,6 @@
 <p>“It’s really my happy place,” Maggie says. “It makes us feel good every time we’re in it. When you’re in an environment that just doesn’t feel like you, it takes a toll.”</p>
 <p>“Our new kitchen brings more joy to our lives,” she says.</p>
 <h2 id="h-we-can-help-you-create-a-kitchen-that-works-for-your-life">We Can Help You Create a Kitchen That Works for Your Life!</h2>
-<p>Whether you’re downsizing to your forever home or remodeling your current home, we’d love to help you <a href="/kitchens/">design</a> and build a kitchen that works for your life! <a href="/request-consultation/">Contact us</a> to get started with your project. Ask about our interest-free financing options, too!</p>
+<p>Whether you’re downsizing to your forever home or remodeling your current home, we’d love to help you <a href="/kitchen-design/">design</a> and build a kitchen that works for your life! <a href="/request-consultation/">Contact us</a> to get started with your project. Ask about our interest-free financing options, too!</p>
 <hr>
 <h3><a href="/portfolio/"><em>See all the fresh finished project photos in our gallery</em></a></h3></div>

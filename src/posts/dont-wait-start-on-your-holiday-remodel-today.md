@@ -42,7 +42,7 @@ If you’ve been dreaming of a <a href="/kitchen-cabinets/">kitchen cabinet</a> 
 <h2>We Manage It All and Keep You Updated Throughout the Process</h2><br>
 We know it’s a little overwhelming thinking about how you’ll <em>manage</em> a renovation process – even in the seemingly slower dog days of summer.</p>
 <p>When you work with us, you don’t have to worry about managing anything except the number of people who will want to celebrate the eye-popping end result with you!</p>
-<p>We’re a single point of contact for your renovation. Our <a href="/kitchens/">kitchen designers</a> handle it all, from ordering products to lining up installers, managing construction, and keeping you updated.</p>
+<p>We’re a single point of contact for your renovation. Our <a href="/kitchen-design/">kitchen designers</a> handle it all, from ordering products to lining up installers, managing construction, and keeping you updated.</p>
 <p>Our goal is to not only bring your vision of your dream kitchen and entertaining space to life, but also to lighten the load of the process.</p>
 <p>Remodels should be fun, not stressful. We’ll have you ready to welcome back your family to the Thanksgiving table in no time.<br>
 <h2>Make the Most of Your Consultation Appointment</h2><br>
