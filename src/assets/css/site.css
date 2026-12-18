@@ -959,3 +959,6 @@ a.qr-card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 .pf-intro { max-width: 760px; margin: 0 0 28px; }
 .pf-intro p { margin: 0 0 12px; }
 .pf-intro a { color: var(--red-dark); font-weight: 700; }
+
+/* Crop a square photo to 3:2 so it lines up with neighboring 3:2 photos in a row. */
+img.crop-3x2 { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; height: auto; }
