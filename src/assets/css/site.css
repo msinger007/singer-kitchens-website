@@ -952,3 +952,6 @@ a.qr-card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 .trends-page .ghl-form { min-height: 0; }
 .trends-page .ghl-form iframe { min-height: 420px; }
 .trends-video-title { text-align: center; font-size: clamp(20px, 1.8vw, 24px); margin: 56px 0 24px; }
+.pf-intro { max-width: 760px; margin: 0 0 28px; }
+.pf-intro p { margin: 0 0 12px; }
+.pf-intro a { color: var(--red-dark); font-weight: 700; }
