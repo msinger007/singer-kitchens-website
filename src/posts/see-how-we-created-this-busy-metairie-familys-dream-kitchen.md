@@ -5,7 +5,7 @@
   "seoTitle": "See How We Created this Busy Metairie Family’s Dream Kitchen",
   "description": "This Metairie family created a functional, stylish kitchen in their new construction home to support a full house and a busy lifestyle.",
   "date": "2020-11-03T11:57:01",
-  "modified": "2020-11-05 15:24:42",
+  "modified": "2026-12-17 18:21:08",
   "permalink": "/see-how-we-created-this-busy-metairie-familys-dream-kitchen/",
   "excerpt": "Lisa’s kitchen is the heartbeat of her family’s home. That’s not just because it’s the place where she prepares the family meals. “It’s really where we talk",
   "categories": [

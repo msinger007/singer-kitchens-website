@@ -5,7 +5,7 @@
   "seoTitle": "The Built-In Coffee Bar: A Favorite Kitchen Luxury",
   "description": "For homeowners who love making their own coffee, a built-in coffee bar gives that daily ritual a proper home in the kitchen.",
   "date": "2026-06-29T12:48:19",
-  "modified": "2026-07-02 16:49:08",
+  "modified": "2026-12-17 18:21:08",
   "permalink": "/the-built-in-coffee-bar-a-favorite-kitchen-luxury/",
   "excerpt": "Some kitchen upgrades are practical. Some are personal. The best ones are both. A built-in coffee bar and a dedicated bar station fall into that category and",
   "categories": [

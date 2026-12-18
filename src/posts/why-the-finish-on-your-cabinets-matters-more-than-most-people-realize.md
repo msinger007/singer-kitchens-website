@@ -5,7 +5,7 @@
   "seoTitle": "Why the Finish on Your Cabinets Matters More Than Most People Realize",
   "description": "Painted cabinets look like the cheaper option, but after nearly 100 years installing kitchens in Greater New Orleans, we've seen it comes down to the finish.",
   "date": "2026-06-30T04:45:43",
-  "modified": "2026-07-01 04:39:05",
+  "modified": "2026-12-17 18:21:08",
   "permalink": "/why-the-finish-on-your-cabinets-matters-more-than-most-people-realize/",
   "excerpt": "One of the most common questions we hear from homeowners is whether they should paint their existing cabinets or replace them. It's a fair question — painting",
   "categories": [

@@ -5,7 +5,7 @@
   "seoTitle": "Gentilly Bungalow: A Kitchen Reimagined | Singer Kitchens",
   "description": "See how Singer Kitchens redesigned Bev's Gentilly bungalow kitchen after she downsized, with navy and white cabinetry, smart storage and timeless style.",
   "date": "2025-10-29T19:11:13",
-  "modified": "2025-12-08 20:17:52",
+  "modified": "2026-12-17 18:21:08",
   "permalink": "/gentilly-bungalow-kitchen-renovation/",
   "excerpt": "When Bev decided to downsize from her large Uptown home, she was ready for a new chapter filled with comfort, history and charm. She and her best childhood",
   "categories": [

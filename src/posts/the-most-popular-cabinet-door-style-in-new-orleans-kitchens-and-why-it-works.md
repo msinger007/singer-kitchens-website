@@ -5,7 +5,7 @@
   "seoTitle": "The Most Popular Cabinet Door Style in New Orleans Kitchens And Why It Works",
   "description": "The shaker door is the cabinet door style we're asked for most. Here's why it's so popular, and how to decide if it's right for your kitchen.",
   "date": "2026-06-30T04:25:45",
-  "modified": "2026-07-02 17:22:55",
+  "modified": "2026-12-17 18:21:08",
   "permalink": "/the-most-popular-cabinet-door-style-in-new-orleans-kitchens-and-why-it-works/",
   "excerpt": "If you've spent any time looking at kitchen photos or walking through showrooms, you've seen shaker cabinet doors probably more than any other style. There's a",
   "categories": [

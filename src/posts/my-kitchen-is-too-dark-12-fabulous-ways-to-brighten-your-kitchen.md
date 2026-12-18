@@ -5,7 +5,7 @@
   "seoTitle": "Brighten Up: 12 Ways to Brighten Your Kitchen | Singer Kitchens",
   "description": "Here are 12 way to brighten your kitchen, so you can feel inspired and creative with your culinary style in your kitchen space",
   "date": "2019-09-11T21:43:34",
-  "modified": "2019-09-12 14:47:48",
+  "modified": "2026-12-17 18:21:08",
   "permalink": "/my-kitchen-is-too-dark-12-fabulous-ways-to-brighten-your-kitchen/",
   "excerpt": "My Kitchen is too dark! - 12 Fabulous ways to brighten your kitchen. Your kitchen is the heart of your home and a perfect place to enjoy cooking, relaxing",
   "categories": [

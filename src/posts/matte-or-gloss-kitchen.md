@@ -5,7 +5,7 @@
   "seoTitle": "Matte or Gloss Kitchen: Pros, Cons and Which to Choose",
   "description": "in this article, we are going to look at whether a gloss kitchen or a matte kitchen could be the perfect choice for your design and needs.",
   "date": "2019-10-16T14:51:08",
-  "modified": "2019-10-21 17:48:44",
+  "modified": "2026-12-17 18:21:08",
   "permalink": "/matte-or-gloss-kitchen/",
   "excerpt": "Matte or Gloss Kitchen, Which One, Pros and Cons, the Answer Whether you’re simply looking at upgrading your cabinets or totally remodeling your whole kitchen",
   "categories": [
