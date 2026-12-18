@@ -39,7 +39,9 @@
 <!-- Tracking: Google Tag Manager (GA4, Google Ads, call tracking and the GoHighLevel chat widget are configured inside GTM;
      GA4 is not loaded directly) and the Meta Pixel. The chat widget must load only from its GTM tag: a second copy here made
      the two clash, so on a first visit the widget often never appeared. To keep the page fast they load on the visitor's first scroll, tap,
-     click or keypress (not mouse movement: Chrome sends one when any page loads), or 5 seconds after the page has loaded, whichever comes first. Pixel events are queued until then. -->
+     click or keypress (not mouse movement: Chrome sends one when any page loads), or 5 seconds after the page has loaded, whichever comes first. Pixel events are queued until then.
+     Pages with "loadTrackingNow" in their front matter (the /thank-you/ conversion page) load them at once, so a visitor
+     who leaves within a few seconds is still counted as a conversion. -->
 <script>
 window.dataLayer = window.dataLayer || [];
 !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
@@ -61,6 +63,9 @@ fbq('track', 'ViewContent');
     add('https://www.googletagmanager.com/gtm.js?id={{ site.tracking.gtm }}');
     add('https://connect.facebook.net/en_US/fbevents.js');
   }
+{%- if loadTrackingNow %}
+  load(); return;
+{%- endif %}
   evs.forEach(function (e) { addEventListener(e, load, { passive: true }); });
   if (document.readyState === 'complete') setTimeout(load, 5000);
   else addEventListener('load', function () { setTimeout(load, 5000); });
