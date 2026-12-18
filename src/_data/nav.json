@@ -4,6 +4,7 @@
       { "label": "About", "url": "/about/" },
       { "label": "Reviews", "url": "/reviews/" },
       { "label": "As Seen On", "url": "/as-seen-on/" },
+      { "label": "Our Process", "url": "/our-process/" },
       { "label": "Careers", "url": "/employment/" },
       { "label": "Pro Partners", "url": "/pro-partners/" }
     ]},
@@ -14,6 +15,7 @@
       { "label": "Kitchen Design", "url": "/kitchen-design/" },
       { "label": "Design Portfolio", "url": "/portfolio/" }
     ]},
+    { "label": "Portfolio", "url": "/portfolio/" },
     { "label": "Showrooms", "url": "/showrooms/" },
     { "label": "Cabinets & Countertops", "children": [
       { "label": "Kitchen Cabinets", "url": "/kitchen-cabinets/" },
@@ -32,7 +34,6 @@
       { "label": "Cabinet Painting vs. Remodeling", "url": "/cabinet-repainting-vs-remodeling/" },
       { "label": "FAQs", "url": "/kitchen-remodeling-faqs/" }
     ]},
-    { "label": "Our Process", "url": "/our-process/" },
     { "label": "Financing", "url": "/financing/" }
   ],
   "footer": {
