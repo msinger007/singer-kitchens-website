@@ -36,8 +36,9 @@
 <link rel="apple-touch-icon" href="/images/logo/apple-touch-icon.png">
 <link rel="preload" href="/images/logo/singer-kitchens-since-1928.webp" as="image">
 <style>{% inlineCss %}</style>
-<!-- Tracking: Google Tag Manager (GA4, Google Ads and call tracking are configured inside GTM; GA4 is not loaded directly),
-     the Meta Pixel and the GoHighLevel chat widget. To keep the page fast they load on the visitor's first scroll, tap,
+<!-- Tracking: Google Tag Manager (GA4, Google Ads, call tracking and the GoHighLevel chat widget are configured inside GTM;
+     GA4 is not loaded directly) and the Meta Pixel. The chat widget must load only from its GTM tag: a second copy here made
+     the two clash, so on a first visit the widget often never appeared. To keep the page fast they load on the visitor's first scroll, tap,
      click or keypress (not mouse movement: Chrome sends one when any page loads), or 5 seconds after the page has loaded, whichever comes first. Pixel events are queued until then. -->
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -59,7 +60,6 @@ fbq('track', 'ViewContent');
     dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
     add('https://www.googletagmanager.com/gtm.js?id={{ site.tracking.gtm }}');
     add('https://connect.facebook.net/en_US/fbevents.js');
-    add('https://beta.leadconnectorhq.com/loader.js', { 'data-resources-url': 'https://beta.leadconnectorhq.com/chat-widget/loader.js', 'data-widget-id': '681ba27c752fc94411c1e515' });
   }
   evs.forEach(function (e) { addEventListener(e, load, { passive: true }); });
   if (document.readyState === 'complete') setTimeout(load, 5000);
