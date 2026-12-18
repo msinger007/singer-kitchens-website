@@ -203,3 +203,25 @@
     d.showModal();
   });
 })();
+
+// GoHighLevel chat widget (added by Google Tag Manager): its "Text us" prompt sits in a box with 70px of empty
+// padding at the bottom, which covers the mobile bar's "Let's Talk" button and swallows taps until the prompt is
+// closed. The widget lives in a shadow root our CSS cannot reach, so add one rule inside it: the box's empty space
+// lets taps through, while the prompt, the chat bubble and the open chat window inside it stay tappable.
+(function () {
+  var css = '#lc_text-widget{pointer-events:none}#lc_text-widget>*{pointer-events:auto}';
+  function patch() {
+    var done = true;
+    document.querySelectorAll('chat-widget').forEach(function (w) {
+      var root = w.shadowRoot;
+      if (!root || !root.getElementById('lc_text-widget')) { done = false; return; }
+      if (root.querySelector('style[data-sk-patch]')) return;
+      var st = document.createElement('style');
+      st.setAttribute('data-sk-patch', '');
+      st.textContent = css;
+      root.appendChild(st);
+    });
+    return done && document.querySelector('chat-widget');
+  }
+  var tries = 0, timer = setInterval(function () { if (patch() || ++tries > 120) clearInterval(timer); }, 500);
+})();
