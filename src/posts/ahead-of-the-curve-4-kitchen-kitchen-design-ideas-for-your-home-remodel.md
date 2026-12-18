@@ -5,7 +5,7 @@
   "seoTitle": "Ahead of the Curve: 4 Kitchen Design Ideas for Your Home Remodel",
   "description": "Thinking about a kitchen remodel? Here are 4 trendy design ideas you won’t want to miss",
   "date": "2024-01-15T18:28:48",
-  "modified": "2024-01-15 18:28:48",
+  "modified": "2026-12-17 18:21:08",
   "permalink": "/ahead-of-the-curve-4-kitchen-kitchen-design-ideas-for-your-home-remodel/",
   "excerpt": "According to the National Kitchen and Bath Association's (NKBA) 2024 Kitchen and Bath Trend reports, several key trends will dominate the kitchen and bath",
   "categories": [

@@ -5,7 +5,7 @@
   "seoTitle": "Arts and Crafts Charm Restored: Kathleen’s Kitchen Story",
   "description": "See how Kathleen restored the charm of her Uptown New Orleans Arts and Crafts bungalow with a symmetrical kitchen, shaker cabinets and curated finishes.",
   "date": "2025-09-18T22:16:49",
-  "modified": "2026-02-11 22:05:09",
+  "modified": "2026-12-17 18:21:08",
   "permalink": "/uptown-arts-and-crafts-kitchen-renovation/",
   "excerpt": "When Kathleen moved back to New Orleans, she hoped to find a home rich in charm and possibility, one she could restore and make her own. She found exactly that",
   "categories": [

@@ -5,7 +5,7 @@
   "seoTitle": "Not Ready for a Full Renovation? You'll Want to See This.",
   "description": "Not ready for a full renovation? Singer Kitchens also helps with smaller kitchen projects, from cabinet replacements to islands and countertops.",
   "date": "2026-07-02T21:47:55",
-  "modified": "2026-07-03 20:05:54",
+  "modified": "2026-12-17 18:21:08",
   "permalink": "/not-ready-for-a-full-renovation-youll-want-to-see-this/",
   "excerpt": "If a full kitchen renovation isn't in the picture right now, that's okay. At Singer, we can also help with smaller updates and there are more possibilities",
   "categories": [
