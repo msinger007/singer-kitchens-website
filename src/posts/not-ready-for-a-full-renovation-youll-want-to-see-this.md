@@ -48,7 +48,7 @@ These projects can be completed more quickly than a full kitchen renovation and 
 Our goal was simple: to make Singer's quality, craftsmanship and personalized service available to more homeowners across a wider range of projects and budget levels.<br>
 <h3>Come Talk to a Designer</h3><br>
 <p>You don't need to know exactly what you want before you come in.</p><br>
-<p>Our designers begin by listening. They'll ask questions to understand how you use your kitchen, what's frustrating you about it and what changes would make the biggest difference in your daily life.</p><br>
+<p>Our <a href="/kitchen-design/">designers</a> begin by listening. They'll ask questions to understand how you use your kitchen, what's frustrating you about it and what changes would make the biggest difference in your daily life.</p><br>
 <p>From there, they'll walk you through your options, explain the tradeoffs and help you decide what makes the most sense for your home, your goals and your budget.</p><br>
 You'll leave that first conversation with greater clarity, a better understanding of what's possible and a plan you can feel confident about.<br>
 <h3>Let's Talk About YOUR Kitchen.</h3><br>

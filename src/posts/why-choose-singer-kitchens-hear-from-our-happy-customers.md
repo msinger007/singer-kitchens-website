@@ -36,5 +36,5 @@ Our comprehensive services cover every aspect of kitchen remodeling, designed to
 <h2>Quality Products and Craftsmanship</h2><br>
 We pride ourselves on using only the highest-quality materials and craftsmanship in every project. From cabinetry to countertops, every element is carefully selected to ensure durability and beauty. Our attention to detail and commitment to excellence ensures that your remodeled kitchen will be a joy to use for years to come.<br>
 <h2>Customized Design Consultations</h2><br>
-No two kitchens are alike, and that's why we offer personalized design consultations. Our experienced designers work closely with you to understand your style, needs, and budget, creating a custom plan that fits your lifestyle perfectly.</p>
+No two kitchens are alike, and that's why we offer personalized <a href="/kitchen-design/">design consultations</a>. Our experienced designers work closely with you to understand your style, needs, and budget, creating a custom plan that fits your lifestyle perfectly.</p>
 <p><a href="/">Request a free design consultation</a> today, and let us show you why Singer Kitchens is the trusted choice for homeowners seeking exceptional kitchen remodeling services.</p></div>
