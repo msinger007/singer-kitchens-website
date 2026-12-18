@@ -8,24 +8,56 @@
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
+  // After Escape, keep that submenu shut until the visitor opens it again or moves on.
+  document.querySelectorAll('.has-sub').forEach(function (li) {
+    function reopen() { li.classList.remove('esc-closed'); }
+    li.addEventListener('mouseenter', reopen);
+    li.querySelector('.menu-parent').addEventListener('click', reopen);
+    li.addEventListener('focusout', function (e) { if (!li.contains(e.relatedTarget)) reopen(); });
+  });
+  function closeSubs(except, mouse) {
+    document.querySelectorAll('.has-sub.open').forEach(function (o) {
+      if (o !== except) { o.classList.remove('open'); o.querySelector('.menu-parent').setAttribute('aria-expanded', 'false'); }
+    });
+    // A clicked parent button keeps focus, which would hold its submenu open; let go of it when the mouse moves on.
+    var f = mouse && document.activeElement && document.activeElement.closest('.has-sub');
+    if (f && f !== except) document.activeElement.blur();
+  }
   document.querySelectorAll('.menu-parent').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var li = btn.parentElement;
       var open = !li.classList.contains('open');
-      document.querySelectorAll('.has-sub.open').forEach(function (o) {
-        if (o !== li) { o.classList.remove('open'); o.querySelector('.menu-parent').setAttribute('aria-expanded', 'false'); }
-      });
+      closeSubs(li);
       li.classList.toggle('open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   });
+  // Desktop with a mouse: a submenu opened by a click closes when the pointer moves to another
+  // top-level item, or a moment after it leaves the menu, the same as one opened by hovering.
+  var desktop = window.matchMedia('(min-width: 1101px) and (hover: hover)');
+  var menu = document.querySelector('.site-nav .menu');
+  if (menu) {
+    var leaveTimer;
+    menu.querySelectorAll(':scope > .menu-item').forEach(function (li) {
+      li.addEventListener('mouseenter', function () {
+        if (!desktop.matches) return;
+        clearTimeout(leaveTimer);
+        closeSubs(li, true);
+      });
+    });
+    menu.addEventListener('mouseleave', function () {
+      if (!desktop.matches) return;
+      leaveTimer = setTimeout(function () { closeSubs(null, true); }, 300);
+    });
+  }
   document.addEventListener('click', function (e) {
-    if (!e.target.closest('.has-sub')) {
-      document.querySelectorAll('.has-sub.open').forEach(function (o) { o.classList.remove('open'); });
-    }
+    if (!e.target.closest('.has-sub')) closeSubs(null);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') document.querySelectorAll('.has-sub.open').forEach(function (o) { o.classList.remove('open'); });
+    if (e.key !== 'Escape') return;
+    var li = document.activeElement && document.activeElement.closest('.has-sub');
+    closeSubs(null);
+    if (li) { li.classList.add('esc-closed'); li.querySelector('.menu-parent').focus(); }
   });
 
   // YouTube: thumbnail until pressed, then the privacy-enhanced player (built by the Eleventy "speed" transform).
