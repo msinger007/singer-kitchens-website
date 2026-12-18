@@ -12,8 +12,7 @@
       { "label": "Kitchen Remodeling", "url": "/remodeling/" },
       { "label": "Quick Refresh", "url": "/quick-refresh/" },
       { "label": "Small Kitchen Remodeling", "url": "/small-kitchen-remodeling/" },
-      { "label": "Kitchen Design", "url": "/kitchen-design/" },
-      { "label": "Design Portfolio", "url": "/portfolio/" }
+      { "label": "Kitchen Design", "url": "/kitchen-design/" }
     ]},
     { "label": "Portfolio", "url": "/portfolio/" },
     { "label": "Showrooms", "url": "/showrooms/" },

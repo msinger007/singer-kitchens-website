@@ -87,6 +87,7 @@ iframe { max-width: 100%; border: 0; }
 .sub a { display: block; padding: 9px 18px; text-decoration: none; font-size: 15px; font-weight: 700; }
 .sub a:hover, .sub a[aria-current] { background: var(--alt); color: var(--ink); }
 .has-sub:hover > .sub, .has-sub:focus-within > .sub, .has-sub.open > .sub { display: block; }
+.has-sub.esc-closed > .sub { display: none !important; }
 .header-phone { font-size: 17px; }
 .nav-toggle, .nav-mobile-extra { display: none; }
 
