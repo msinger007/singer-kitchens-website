@@ -92,6 +92,9 @@ export default function (eleventyConfig) {
   });
   eleventyConfig.addTransform("speed", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    // Gallery thumbnails of tall photos get "is-portrait" (featured galleries let them run two rows).
+    content = content.replace(/<a class="gallery-item"([^>]*><img[^>]*? width="(\d+)" height="(\d+)")/g,
+      (m, rest, w, h) => (+h > +w ? `<a class="gallery-item is-portrait"${rest}` : m));
     content = content.replace(
       /(<div class="video[^"]*"(?: data-poster="([^"]*)")?>)<iframe src="https:\/\/www\.youtube\.com\/embed\/([\w-]{11})([^"]*)" title="([^"]*)"[^>]*><\/iframe>/g,
       (m, open, poster, id, params, title) => open.includes("video-live") ? m :

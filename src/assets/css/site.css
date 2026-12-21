@@ -141,6 +141,19 @@ iframe { max-width: 100%; border: 0; }
 .gallery-item:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 @media (hover: hover) { .gallery-item:hover img { transform: scale(1.04); opacity: .92; } }
 @media (max-width: 600px) { .gallery { grid-template-columns: repeat(2, 1fr); gap: 8px; } }
+/* Featured gallery (trial on Lakeshore Luxury): first photo double size, 3:2 thumbnails in 3 columns
+   (2 on phones), and tall photos (tagged is-portrait at build time) run two rows so they are not chopped.
+   Row height comes from the column width, so every tile lines up whatever the photo's shape. */
+@supports (container-type: inline-size) {
+  .gallery-wrap { container-type: inline-size; }
+  .gallery--featured { --cols: 3; --gap: 12px; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--gap);
+    grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) / 1.5); grid-auto-flow: dense; }
+  .gallery--featured .gallery-item { height: 100%; }
+  .gallery--featured img { height: 100%; aspect-ratio: auto; }
+  .gallery--featured .gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+  .gallery--featured .is-portrait { grid-row: span 2; }
+  @media (max-width: 600px) { .gallery--featured { --cols: 2; --gap: 8px; } }
+}
 /* Closets page (live layout): photo grid 3 across at 3:2, 2 on tablets, 1 on phones; each opens the lightbox. */
 .closet-gallery { grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 32px 0 48px; }
 .closet-gallery img { aspect-ratio: 3 / 2; }
