@@ -90,11 +90,57 @@ export default function (eleventyConfig) {
     const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qa };
     return content.replace("</head>", `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n</head>`);
   });
+  // Lay out a featured gallery the way the browser will (CSS grid, dense auto-placement: the first photo
+  // 2 columns x 2 rows, tall photos 1 x 2, the rest 1 x 1) and count empty cells above the last row.
+  function gridHoles(spans, cols) {
+    const occ = new Set(), key = (r, c) => r * 100 + c;
+    let rows = 0;
+    for (const [cs, rs] of spans) {
+      for (let r = 0, placed = false; !placed; r++) {
+        for (let c = 0; c + cs <= cols && !placed; c++) {
+          let fits = true;
+          for (let i = 0; i < rs && fits; i++) for (let j = 0; j < cs && fits; j++) if (occ.has(key(r + i, c + j))) fits = false;
+          if (!fits) continue;
+          for (let i = 0; i < rs; i++) for (let j = 0; j < cs; j++) occ.add(key(r + i, c + j));
+          rows = Math.max(rows, r + rs);
+          placed = true;
+        }
+      }
+    }
+    let holes = 0;
+    for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols; c++) if (!occ.has(key(r, c))) holes++;
+    return holes;
+  }
+  // Which tall photos may run two rows at this column count: all of them, unless that leaves a gap;
+  // then the fewest tall photos (latest first) show as normal tiles instead.
+  function featuredTall(tall, cols) {
+    const ports = tall.map((t, i) => (t && i > 0 ? i : -1)).filter((i) => i > 0);
+    const spans = (set) => tall.map((t, i) => (i === 0 ? [2, 2] : [1, set.has(i) ? 2 : 1]));
+    const ok = (set) => gridHoles(spans(set), cols) === 0;
+    const all = new Set(ports), rev = [...ports].reverse();
+    if (ok(all)) return all;
+    for (const a of rev) { const s = new Set(all); s.delete(a); if (ok(s)) return s; }
+    for (let x = 0; x < rev.length; x++) for (let y = x + 1; y < rev.length; y++) {
+      const s = new Set(all); s.delete(rev[x]); s.delete(rev[y]); if (ok(s)) return s;
+    }
+    const s = new Set(all);
+    for (const a of rev) { s.delete(a); if (ok(s)) return s; }
+    return s;
+  }
   eleventyConfig.addTransform("speed", function (content) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
-    // Gallery thumbnails of tall photos get "is-portrait" (featured galleries let them run two rows).
-    content = content.replace(/<a class="gallery-item"([^>]*><img[^>]*? width="(\d+)" height="(\d+)")/g,
-      (m, rest, w, h) => (+h > +w ? `<a class="gallery-item is-portrait"${rest}` : m));
+    // Featured galleries: tall photos run two rows ("tall3" at 3 columns, "tall2" at 2 on phones),
+    // except where that would leave a gap in the grid; see featuredTall() below.
+    content = content.replace(/<div class="gallery gallery--featured">([\s\S]*?)<\/div>/g, (m, inner) => {
+      const items = inner.match(/<a class="gallery-item"[\s\S]*?<\/a>/g) || [];
+      const tall = items.map((a) => { const d = a.match(/ width="(\d+)" height="(\d+)"/); return !!d && +d[2] > +d[1]; });
+      const t3 = featuredTall(tall, 3), t2 = featuredTall(tall, 2);
+      const out = items.map((a, i) => {
+        const cls = [t3.has(i) && "tall3", t2.has(i) && "tall2"].filter(Boolean).join(" ");
+        return cls ? a.replace('<a class="gallery-item"', `<a class="gallery-item ${cls}"`) : a;
+      });
+      return `<div class="gallery gallery--featured">${out.join("")}</div>`;
+    });
     content = content.replace(
       /(<div class="video[^"]*"(?: data-poster="([^"]*)")?>)<iframe src="https:\/\/www\.youtube\.com\/embed\/([\w-]{11})([^"]*)" title="([^"]*)"[^>]*><\/iframe>/g,
       (m, open, poster, id, params, title) => open.includes("video-live") ? m :
