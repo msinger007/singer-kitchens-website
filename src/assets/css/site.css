@@ -113,6 +113,14 @@ iframe { max-width: 100%; border: 0; }
 .band-photo .band-img { width: 100%; height: 460px; object-fit: cover; }
 .band-photo-text { min-height: 420px; }
 .band-photo-text .band-img { position: absolute; inset: 0; height: 100%; }
+/* Hero photos with people (portfolio project pages): the page sets --head, the top of the head as a
+   fraction of the photo's height, and --ratio, the photo's height / width. The photo is shifted so the
+   head sits 32px below the top of the hero at any screen width, never further than the photo allows
+   (100% = the most it can move up; phones, where the whole photo fits, do not move). */
+.band-photo .band-img-face { object-position: 50% clamp(100%, calc(32px - var(--head) * var(--ratio) * 100vw), 0px); }
+/* Portfolio project heroes: on desktop the title box sits lower (240px down instead of 120px), leaving the top
+   of the photo, where the faces are placed above, clear. Tablets and phones keep the standard layout. */
+@media (min-width: 801px) { .band-photo-text.band-photo-project .wrap { padding-top: 240px; padding-bottom: 48px; } }
 /* Employment hero: portrait photo shown uncropped beside the title card (not stretched across the page). */
 .page > .band-photo.employment-hero { background: var(--alt); padding: 0; }
 .employment-hero .wrap { position: relative; display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between; gap: 48px; padding-top: 48px; padding-bottom: 48px; }
