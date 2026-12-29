@@ -988,3 +988,5 @@ a.qr-card:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 
 /* Crop a square photo to 3:2 so it lines up with neighboring 3:2 photos in a row. */
 img.crop-3x2 { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; height: auto; }
+.sa-pf { grid-template-columns: repeat(2, minmax(0, 420px)); justify-content: center; margin: 24px 0; }
+@media (max-width: 700px) { .sa-pf { grid-template-columns: 1fr; } }
