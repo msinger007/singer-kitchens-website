@@ -1,0 +1,17 @@
+{#- Northshore Google reviews (the same Elfsight widget as the "What Northshore Homeowners Are Saying" section on /reviews/).
+    Used on the Northshore service-area pages. The widget script is heavy, so it loads only when the section comes
+    within about two screens of view. -#}
+<section class="sa-sec sa-alt" id="northshore-reviews"><div class="wrap"><h2 class="sa-title" style="text-align:center">What Northshore Homeowners Are Saying</h2><div class="elfsight-reviews"><div class="elfsight-app-74177feb-b06d-4ee2-9cee-f124cb2b778f" data-elfsight-app-lazy></div></div><p class="btn-row" style="justify-content:center"><a class="btn" href="/reviews/">View All Reviews</a></p></div></section>
+<script>
+(function () {
+  var el = document.getElementById('northshore-reviews'), done = false;
+  function load() {
+    if (done) return; done = true;
+    var s = document.createElement('script'); s.src = 'https://elfsightcdn.com/platform.js'; s.async = true;
+    document.body.appendChild(s);
+  }
+  function check() { if (el.getBoundingClientRect().top < innerHeight + 1500) { removeEventListener('scroll', check); load(); } }
+  addEventListener('scroll', check, { passive: true });
+  check();
+})();
+</script>

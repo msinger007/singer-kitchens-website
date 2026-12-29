@@ -37,21 +37,7 @@
 <section class="sa-sec sa-alt"><div class="wrap"><div class="sa-split"><figure class="sa-media"><img alt="Call Singer Kitchens today" decoding="async" height="853" loading="lazy" src="/images/2024/11/Trusted-Services-Image.webp" width="853"></figure><div class="sa-copy"><h2>Planning a Mandeville Renovation? Start With a Conversation</h2><p>The best renovations start long before the first cabinet is installed. When you call Singer Kitchens, we'll ask what you'd like to change, what matters most and what kind of timeline you have in mind. Then you can visit our showroom on Girod Street in Old Mandeville to see real cabinets, countertops and finishes and talk through your ideas with a designer. You don't need to have everything figured out before you come in.</p><p>Next, we measure your home so your design options and custom quote are based on your actual space, not guesswork. When you meet with your designer to review the plan, you'll see the proposed design, pricing options, available financing and installation details together, so you can make decisions with a clear picture of your project.</p>
 <p class="btn-row"><a class="btn" href="/request-consultation/">Get a Free Consultation</a></p></div></div></div></section>
 <section class="sa-sec"><div class="wrap"><div class="sa-center"><h2 class="sa-title">Recent Kitchen Remodels in Mandeville</h2><p>See how Mandeville homeowners worked with Singer Kitchens designers to create kitchens that fit the way they live.</p></div><div class="card-grid sa-pf"><a class="card" href="/a-mandeville-lakefront-kitchen-renovation-that-honors-the-past/"><img src="/images/2026/10/22.webp" alt="Homeowner at her marble-topped kitchen island" width="1200" height="800" loading="lazy" decoding="async"><span class="card-title">Lakeshore Luxury</span><span class="card-desc">This Old Mandeville home overlooking Lake Pontchartrain was built in the 1850s. Working with designer Holly, its owner created a kitchen of approachable luxury that honors the home’s history while suiting her family’s everyday life.</span><span class="card-more">Read the full story</span></a><a class="card" href="/a-minimalist-mandeville-kitchen-brought-to-life/"><img src="/images/2021/02/4mls.webp" alt="White kitchen with pendant lights and a blue runner rug" width="1200" height="799" loading="lazy" decoding="async"><span class="card-title">Minimalist</span><span class="card-desc">Robert and Kim’s Mandeville kitchen worked, but it was dated and cramped, with too little counter space for two people to cook at once. Their minimalist remodel turned it into a clean, open kitchen with room for the whole family.</span><span class="card-more">Read the full story</span></a></div><p class="sa-center"><a href="/portfolio/">See more kitchens in our portfolio</a></p></div></section>
-<section class="sa-sec sa-alt" id="northshore-reviews"><div class="wrap"><h2 class="sa-title" style="text-align:center">What Northshore Homeowners Are Saying</h2><!-- Elfsight Google Reviews | Northshore (same widget as /reviews/) --><div class="elfsight-reviews"><div class="elfsight-app-74177feb-b06d-4ee2-9cee-f124cb2b778f" data-elfsight-app-lazy></div></div><p class="btn-row" style="justify-content:center"><a class="btn" href="/reviews/">View All Reviews</a></p></div></section>
-<script>
-/* The reviews widget is heavy, so its script loads only when the reviews come within about two screens of view. */
-(function () {
-  var el = document.getElementById('northshore-reviews'), done = false;
-  function load() {
-    if (done) return; done = true;
-    var s = document.createElement('script'); s.src = 'https://elfsightcdn.com/platform.js'; s.async = true;
-    document.body.appendChild(s);
-  }
-  function check() { if (el.getBoundingClientRect().top < innerHeight + 1500) { removeEventListener('scroll', check); load(); } }
-  addEventListener('scroll', check, { passive: true });
-  check();
-})();
-</script>
+{% endraw %}{% include "partials/northshore-reviews.njk" %}{% raw %}
 
 {% endraw %}{% include "partials/process-strip.njk" %}
 {% include "partials/service-area-faq.njk" %}{% raw %}

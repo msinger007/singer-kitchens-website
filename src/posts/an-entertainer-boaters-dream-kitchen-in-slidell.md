@@ -5,7 +5,7 @@
   "seoTitle": "An Entertainer & Boater’s Dream Kitchen in Slidell",
   "description": "See how we helped this Slidell couple bring their vision of a contemporary, open concept, entertainer-worthy kitchen to life...and then some.",
   "date": "2021-07-27T00:37:57",
-  "modified": "2021-08-04 14:27:56",
+  "modified": "2026-12-29 14:00:00",
   "permalink": "/an-entertainer-boaters-dream-kitchen-in-slidell/",
   "excerpt": "On most weekends, you’ll find self-described “boat people,” George and Georgia, one of two places. Riding the waves of Lake Pontchartrain in their beloved",
   "categories": [
@@ -63,6 +63,7 @@ The <a href="/kitchen-design/">kitchen</a> was top priority for George and Georg
 <p>A few years into living in their new construction dream home, George and Georgia love the modern vibe of their new kitchen, laundry room, and master closet.</p>
 <p>It’s truly a modern home designed for modern entertainers - and a boater’s dreamscape.</p>
 <p>We’re so glad we could help!</p>
+<p>Planning a kitchen of your own in Slidell? Learn about our <a href="/service-area/slidell/">kitchen remodeling services in Slidell</a>.</p>
 <p><a href="/portfolio/new-construction-contemporary/">See complete photos of the finished project here. </a><br>
 <h2>Ready To Get Started on Your Project?</h2><br>
 From thoughtfully designed kitchens to closets organized to the nines, <a href="/bathrooms/">bathrooms</a>, laundry rooms, and more - we’re design experts and we’re here to help you with your next <a href="/remodeling/">renovation</a> or new construction project. <a href="/request-consultation/">Contact us today</a> to set up a consultation appointment in one of our two New Orleans area <a href="/showrooms/">showrooms</a>!</p></div>
