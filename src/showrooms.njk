@@ -9,7 +9,7 @@
   "wpId": 11,
   "h1": "Kitchen Design Inspiration",
   "bodyClass": "showrooms-page",
-  "modified": "2026-12-29 12:00:00"
+  "modified": "2026-12-29 14:00:00"
 }
 ---
 {#- /showrooms/. Existing copy kept word for word (checked by tools/check_text.py).
@@ -49,7 +49,7 @@
 
 {%- set texts = {
   "new-orleans": '<p><a href="https://maps.google.com/maps?ll=29.976071,-90.099626&amp;z=15&amp;t=m&amp;hl=en-US&amp;gl=US&amp;mapclient=embed&amp;q=231%20N%20Carrollton%20Ave%20New%20Orleans%2C%20LA%2070119%20USA" target="_blank" rel="noopener">231 N. Carrollton Ave.<br>(at Bienville, across from Brocato’s)<br>New Orleans, LA 70119</a><br><a class="tel" href="tel:+15044860067">(504) 486-0067</a><br>Hours: Mon-Fri 10am-5pm, Sat 10am-2pm by Appointment</p>',
-  "mandeville": '<p><a href="https://maps.google.com/maps?ll=30.356077,-90.066775&amp;z=15&amp;t=m&amp;hl=en-US&amp;gl=US&amp;mapclient=embed&amp;q=316%20Girod%20St%20Mandeville%2C%20LA%2070448%20USA" target="_blank" rel="noopener">316 Girod St.<br>(Old Mandeville)<br>Mandeville, LA 70448</a><br><a class="tel" href="tel:+19857782978">(985) 778-2978</a><br>Hours: Mon-Fri 10am-5pm, Sat 10am-2pm by Appointment</p><p><a href="/service-area/mandeville/">Kitchen remodeling in Mandeville</a></p>'
+  "mandeville": '<p><a href="https://maps.google.com/maps?ll=30.356077,-90.066775&amp;z=15&amp;t=m&amp;hl=en-US&amp;gl=US&amp;mapclient=embed&amp;q=316%20Girod%20St%20Mandeville%2C%20LA%2070448%20USA" target="_blank" rel="noopener">316 Girod St.<br>(Old Mandeville)<br>Mandeville, LA 70448</a><br><a class="tel" href="tel:+19857782978">(985) 778-2978</a><br>Hours: Mon-Fri 10am-5pm, Sat 10am-2pm by Appointment</p><p>Serving <a href="/service-area/mandeville/">Mandeville</a>, <a href="/service-area/covington/">Covington</a>, <a href="/service-area/madisonville/">Madisonville</a>, <a href="/service-area/lacombe/">Lacombe</a> and <a href="/service-area/slidell/">Slidell</a></p>'
 } %}
 {%- for s in showrooms %}
 <section class="showroom{% if loop.index == 2 %} flip{% endif %}" id="{{ s.id }}" aria-labelledby="{{ s.id }}-h">
